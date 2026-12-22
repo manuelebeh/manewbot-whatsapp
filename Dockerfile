@@ -16,9 +16,10 @@ RUN npm ci --omit=dev
 
 COPY . .
 
-RUN chown -R node:node /app
+RUN mkdir -p /app/data && chown -R node:node /app
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    SQLITE_PATH=/app/data/database.db
 
 USER node
 

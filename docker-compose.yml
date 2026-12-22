@@ -12,7 +12,7 @@ services:
       # Persistance setvar / delvar et sync avec manage_env()
       - ./.env:/app/.env
       # SQLite par défaut (fichier dans le volume nommé, pas sur l'hôte)
-      - manewbot-db:/app/database.db
+      - manewbot-db:/app/data
       # config_env.json optionnel : décommenter si le fichier existe déjà
       # - ./config_env.json:/app/config_env.json
     # PaaS / sonde HTTP : décommenter si ENABLE_HEALTH_CHECK=true et HEALTH_BIND_HOST=0.0.0.0
