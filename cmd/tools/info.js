@@ -38,7 +38,7 @@ registerCommand({
   try {
     const {
       data: tmp
-    } = await axios.get((config.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '') + "/repos/manuelebeh/manewbot");
+    } = await axios.get((config.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '') + "/repos/manuelebeh/manewbot-whatsapp");
     item = "\n╭───⟪ 📦 Manewbot ⟫───╮\n│ ⇨ ⭐ Stars       : " + tmp.stargazers_count + "\n│ ⇨ 🍴 Forks       : " + tmp.forks_count + "\n│ ⇨ 🔄 Dernière MAJ : " + new Date(tmp.pushed_at).toLocaleDateString("fr-FR") + "\n│ ⇨ 🔗 Repo        : " + tmp.html_url + "\n╰───────────────────╯\n> ©2025 Manewbot by *Manewbie*";
   } catch (err) {
     logger.error({ err }, "Erreur récupération API");

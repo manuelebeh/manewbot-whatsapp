@@ -11,11 +11,11 @@
     <a href="https://github.com/WhiskeySockets/Baileys">
         <img src="https://img.shields.io/badge/Baileys-Web%20API-orange?style=flat-square" alt="Using Baileys Web API" />
     </a>
-    <a href="https://github.com/manuelebeh/Manewbot/stargazers">
-        <img src="https://img.shields.io/github/stars/manuelebeh/manewbot?style=flat-square" alt="Stars" />
+    <a href="https://github.com/manuelebeh/manewbot-whatsapp/stargazers">
+        <img src="https://img.shields.io/github/stars/manuelebeh/manewbot-whatsapp?style=flat-square" alt="Stars" />
     </a>
-    <a href="https://github.com/manuelebeh/Manewbot/network/members">
-        <img src="https://img.shields.io/github/forks/manuelebeh/manewbot?style=flat-square" alt="Forks" />
+    <a href="https://github.com/manuelebeh/manewbot-whatsapp/network/members">
+        <img src="https://img.shields.io/github/forks/manuelebeh/manewbot-whatsapp?style=flat-square" alt="Forks" />
     </a>
 </p>
 
@@ -25,7 +25,7 @@
   <summary>Deploying Manewbot</summary>
 
 ### Step 1: Fork the GitHub repository
-[![Fork GitHub](https://img.shields.io/badge/Fork%20the%20Repo-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/manuelebeh/manewbot/fork)
+[![Fork GitHub](https://img.shields.io/badge/Fork%20the%20Repo-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/manuelebeh/manewbot-whatsapp/fork)
 
 ---
 
@@ -48,7 +48,7 @@ Later starts reuse that session; no new QR unless you wipe `auth/`.
 
 #### <img src="https://img.shields.io/badge/Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white" height="28" />
 - Create an account: [Heroku signup](https://signup.heroku.com/)
-- Quick deploy: [Deploy on Heroku](https://dashboard.heroku.com/new?template=https://github.com/manuelebeh/manewbot)
+- Quick deploy: [Deploy on Heroku](https://dashboard.heroku.com/new?template=https://github.com/manuelebeh/manewbot-whatsapp)
 
 #### <img src="https://img.shields.io/badge/Panel-grey?style=for-the-badge&logo=windows-terminal&logoColor=white" height="28" />
 - Set up a server (Node.js 22+)
@@ -133,7 +133,7 @@ const crashResetDelay = 30000;
 
 function setupProject() {
   if (!existsSync('manewbot')) {
-    const clone = spawnSync('git', ['clone', 'https://github.com/manuelebeh/manewbot', 'manewbot'], { stdio: 'inherit' });
+    const clone = spawnSync('git', ['clone', 'https://github.com/manuelebeh/manewbot-whatsapp', 'manewbot'], { stdio: 'inherit' });
     if (clone.status !== 0) process.exit(1);
   }
 

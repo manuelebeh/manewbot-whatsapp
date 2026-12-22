@@ -89,7 +89,7 @@ module.exports = {
     process.env.GOOGLE_CSE_BASE || 'https://www.googleapis.com/customsearch/v1',
   GITHUB_API_BASE: process.env.GITHUB_API_BASE || 'https://api.github.com',
   GITHUB_REPO_URL:
-    process.env.GITHUB_REPO_URL || 'https://github.com/manuelebeh/manewbot',
+    process.env.GITHUB_REPO_URL || 'https://github.com/manuelebeh/manewbot-whatsapp',
   /** Canal WhatsApp pour métadonnées de forward (vide = désactivé) */
   WHATSAPP_NEWSLETTER_JID: process.env.WHATSAPP_NEWSLETTER_JID || '',
   WHATSAPP_NEWSLETTER_NAME: process.env.WHATSAPP_NEWSLETTER_NAME || '',

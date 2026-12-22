@@ -25,7 +25,7 @@ registerCommand({
     await git.init();
     const remotes = await git.getRemotes();
     if (!remotes.some(remote => remote.name === "origin")) {
-      await git.addRemote("origin", "https://github.com/manuelebeh/manewbot");
+      await git.addRemote("origin", "https://github.com/manuelebeh/manewbot-whatsapp");
     }
     await git.fetch();
     const remoteBranch = "origin/main";
@@ -70,7 +70,7 @@ registerCommand({
     }
     const remotes = await git.getRemotes();
     if (!remotes.some(remote => remote.name === "origin")) {
-      await git.addRemote("origin", "https://github.com/manuelebeh/manewbot.git");
+      await git.addRemote("origin", "https://github.com/manuelebeh/manewbot-whatsapp.git");
     }
     await git.fetch();
     const branches = await git.branch(["-r"]);

@@ -3,7 +3,7 @@
   "description": "Bot WhatsApp Multi-Device basé sur Baileys",
   "keywords": ["Manewbot", "Whatsapp", "Baileys", "Muti-device"],
   "logo": "https://files.catbox.moe/lojrxz.jpg",
-  "repository": "https://github.com/manuelebeh/manewbot",
+  "repository": "https://github.com/manuelebeh/manewbot-whatsapp",
   "success_url": "/",
   "stack": "container",
   "env": {
