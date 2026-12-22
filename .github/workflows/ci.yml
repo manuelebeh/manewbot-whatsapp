@@ -23,9 +23,6 @@ jobs:
       - name: Check secrets not tracked
         run: npm run check:secrets
 
-      - name: Syntax check
-        run: npm run check:syntax
-
       - name: Type check
         run: npm run typecheck
 

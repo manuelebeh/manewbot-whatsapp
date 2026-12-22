@@ -1,14 +1,16 @@
 {
   "compilerOptions": {
     "noEmit": true,
-    "allowJs": true,
-    "checkJs": false,
     "strict": true,
-    "target": "es2022",
+    "useUnknownInCatchVariables": false,
+    "target": "es2023",
     "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["types/**/*.d.ts", "lib/**/*.js", "database/**/*.js", "events/**/*.js", "cmd/**/*.js"]
+  "include": ["*.ts", "types/**/*.ts", "lib/**/*.ts", "database/**/*.ts", "events/**/*.ts", "cmd/**/*.ts", "test/**/*.ts"]
 }

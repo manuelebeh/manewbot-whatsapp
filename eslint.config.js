@@ -1,4 +1,5 @@
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default [
   {
@@ -7,12 +8,12 @@ export default [
       'downloads/**',
       'sessions/**',
       'auth/**',
-      'lib/style-maps.js',
+      'lib/style-maps.ts',
       'scripts/**',
     ],
   },
   {
-    files: ['**/*.js'],
+    files: ['**/*.js', '**/*.ts'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -30,7 +31,18 @@ export default [
     },
   },
   {
-    files: ['test/**/*.js'],
+    files: ['**/*.ts'],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { '@typescript-eslint': tseslint.plugin },
+    rules: {
+      // TypeScript vérifie déjà les identifiants non définis.
+      'no-undef': 'off',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+    },
+  },
+  {
+    files: ['test/**/*.ts'],
     rules: { 'no-console': 'off' },
   },
 ];
