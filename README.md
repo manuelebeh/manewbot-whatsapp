@@ -232,8 +232,9 @@ On every push / PR to `main` or `master`:
 1. `npm ci`
 2. `npm run check:secrets`
 3. `npm run check:syntax`
-4. `npm test`
-5. `npm run lint`
+4. `npm run typecheck` (files marked `// @ts-check`; shared types in `types/`)
+5. `npm test`
+6. `npm run lint`
 
 **Local prerequisites** (ffmpeg for some audio/video commands):
 

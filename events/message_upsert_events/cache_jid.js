@@ -13,6 +13,13 @@ function readCache() {
 function writeCache(cache) {
   fs.writeFileSync(filePath, JSON.stringify(cache, null, 2));
 }
+/**
+ * @param {string | null | undefined} participantId
+ * @param {string | null | undefined} groupJid
+ * @param {import('../../types/command').BotSocket} sock
+ * @param {number} [retryCount]
+ * @returns {Promise<string | null>} `null` si le participant n'est pas résolu
+ */
 async function getJid(participantId, groupJid, sock, retryCount = 0) {
   try {
     if (!participantId || typeof participantId !== "string") {

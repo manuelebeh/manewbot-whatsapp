@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.js",
     "check:syntax": "node scripts/check-syntax.js",
     "check:secrets": "bash scripts/check-secrets-git.sh",
-    "lint": "eslint . --quiet"
+    "lint": "eslint . --quiet",
+    "typecheck": "tsc -p ."
   },
   "keywords": [
     "Manewbot",
@@ -49,8 +50,10 @@
     "wikipedia": "^2.1.2"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "eslint": "^9.39.4",
-    "globals": "^16.5.0"
+    "globals": "^16.5.0",
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "sharp": "0.35.4",

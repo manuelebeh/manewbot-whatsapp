@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "@whiskeysockets/baileys": ["./node_modules/@whiskeysockets/baileys-esm/lib/index.d.ts"]
+    }
+  },
+  "include": ["types/**/*.d.ts", "lib/**/*.js", "database/**/*.js", "events/**/*.js", "cmd/**/*.js"]
+}

@@ -32,6 +32,10 @@ async function del_cmd(cmdName, cmdType) {
     }
   });
 }
+/**
+ * @param {'private' | 'public'} cmdType
+ * @returns {Promise<any[]>} lignes `{ nom_cmd, type }`
+ */
 async function list_cmd(cmdType) {
   return await BotCmd.findAll({
     where: {

@@ -1,3 +1,4 @@
+// @ts-check
 const logger = require('../lib/logger').child('message_upsert');
 const {
   rankAndLevelUp,
@@ -27,6 +28,10 @@ const { list_cmd } = require('../database/public_private_cmd');
 const { isBanned } = require('../lib/message-upsert/helpers');
 const { buildMessageUpsertContext } = require('../lib/message-upsert/build-context');
 
+/**
+ * @param {{ type: string, messages: import('@whiskeysockets/baileys').WAMessage[] }} upsert
+ * @param {import('../types/command').BotSocket} sock
+ */
 async function message_upsert(upsert, sock) {
   try {
     if (upsert.type !== 'notify') return;
@@ -52,7 +57,10 @@ async function message_upsert(upsert, sock) {
       owerlap,
     } = ctx;
 
-    const runCommand = (cmd, skipReact = false) =>
+    const runCommand = (
+      /** @type {import('../types/command').Command} */ cmd,
+      skipReact = false
+    ) =>
       executeCommand({
         cmd,
         skipReact,
@@ -87,7 +95,9 @@ async function message_upsert(upsert, sock) {
         const stickMatch = stickCmds.find(
           (entry) =>
             entry.stick_hash ===
-            msg.message.stickerMessage.fileSha256?.toString('base64')
+            /** @type {Buffer | null | undefined} */ (
+              msg.message?.stickerMessage?.fileSha256
+            )?.toString('base64')
         );
         if (stickMatch) {
           const stickCmd = evt.cmd.find(
@@ -106,7 +116,7 @@ async function message_upsert(upsert, sock) {
       return;
     }
 
-    rankAndLevelUp(sock, chatJid, ctx.messageText, senderJid, msg.pushName, config, msg);
+    rankAndLevelUp(sock, chatJid, ctx.messageText, senderJid, msg.pushName);
     presence(sock, chatJid);
     lecture_status(sock, msg, chatJid);
     like_status(sock, msg, chatJid, botJid, senderJid);
