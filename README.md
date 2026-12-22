@@ -83,7 +83,7 @@ docker compose logs -f manewbot
 |-------|------|
 | `./auth` | Baileys sessions (required) |
 | `./.env` | Config + `setvar` / `delvar` |
-| Volume `manewbot-db` | SQLite `database.db` when `DATABASE` is unset |
+| Volume `manewbot-db` (`/app/data`) | SQLite `database.db` when `DATABASE` is unset (path set by `SQLITE_PATH`) |
 
 After changing `.env` on the host, recreate the container (a simple `restart` does not reload `--env-file`):
 
@@ -99,7 +99,7 @@ docker run -d --restart unless-stopped --name manewbot \
   --env-file .env \
   -v "$(pwd)/auth:/app/auth" \
   -v "$(pwd)/.env:/app/.env" \
-  -v manewbot-db:/app/database.db \
+  -v manewbot-db:/app/data \
   manewbot
 ```
 

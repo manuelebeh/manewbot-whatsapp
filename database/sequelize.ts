@@ -38,7 +38,8 @@ const sequelize = db
     })
   : new Sequelize({
       dialect: 'sqlite',
-      storage: './database.db',
+      // Docker pointe vers un dossier monté : un volume ne peut pas cibler un fichier.
+      storage: process.env.SQLITE_PATH || './database.db',
       logging: false,
     });
 
