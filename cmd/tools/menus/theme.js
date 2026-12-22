@@ -18,10 +18,10 @@ registerCommand({
     arg,
     ms,
     repondre,
-    isSudo
+    isStaff
   } = ctx;
   try {
-    if (!isSudo) {
+    if (!isStaff) {
       return repondre("Vous n'avez pas le droit d'exécuter cette commande.");
     }
     const url = "./lib/theme.json";

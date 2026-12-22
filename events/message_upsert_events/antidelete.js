@@ -48,7 +48,22 @@ async function antidelete(sock, msg, senderJid, contentType, getMessage, chatJid
             ? '📢 Status WhatsApp'
             : '📩 Chat : @' + chatId.split('@')[0];
         const alertText = ("\n✨ Manewbot ANTI-DELETE MSG ✨\n👤 Envoyé par : @" + authorJid.split("@")[0] + "\n❌ Supprimé par : @" + senderJid.split("@")[0] + "\n⏰ Heure de suppression : " + deleteTime + "\n" + sourceLabel + "\n        ").trim();
-        if (antideleteMode.includes("-org")) {
+        // "org" renvoie dans le chat d'origine, sinon (pv par défaut) dans l'inbox du bot.
+        // Un statut supprimé ne doit jamais être republié sur status@broadcast.
+        const sendToOrigin = antideleteMode.includes("-org") && !isStatus && chatJid !== "status@broadcast";
+        if (sendToOrigin) {
+          await sock.sendMessage(chatJid, {
+            text: alertText,
+            mentions: [authorJid, senderJid]
+          }, {
+            quoted: deletedMessage
+          });
+          await sock.sendMessage(chatJid, {
+            forward: deletedMessage
+          }, {
+            quoted: deletedMessage
+          });
+        } else {
           if (!botJid) {
             return;
           }
@@ -74,18 +89,6 @@ async function antidelete(sock, msg, senderJid, contentType, getMessage, chatJid
               quoted: deletedMessage
             });
           }
-        } else {
-          await sock.sendMessage(chatJid, {
-            text: alertText,
-            mentions: [authorJid, senderJid]
-          }, {
-            quoted: deletedMessage
-          });
-          await sock.sendMessage(chatJid, {
-            forward: deletedMessage
-          }, {
-            quoted: deletedMessage
-          });
         }
       }
     }

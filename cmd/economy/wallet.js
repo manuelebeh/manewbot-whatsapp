@@ -112,12 +112,12 @@ registerCommand({
 }, async (chatJid, sock, ctx) => {
   const {
     arg,
-    isSudo,
+    isStaff,
     getJid,
     auteur_Msg_Repondu,
     repondre
   } = ctx;
-  if (!isSudo) {
+  if (!isStaff) {
     return repondre("Vous n'avez pas l'autorisation d'exécuter cette commande.");
   }
   const targetJid = arg[0]?.includes("@") && arg[0].replace("@", "") + "@lid" || auteur_Msg_Repondu;

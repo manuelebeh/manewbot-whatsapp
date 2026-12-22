@@ -14,10 +14,10 @@ registerCommand({
     ms,
     repondre,
     arg,
-    isSudo
+    isStaff
   } = ctx;
   try {
-    if (!isSudo) {
+    if (!isStaff) {
       return repondre("Seuls les utilisateurs sudo peuvent utiliser cette commande");
     }
     const mode = arg[0]?.toLowerCase();
@@ -56,10 +56,10 @@ registerCommand({
     ms,
     repondre,
     arg,
-    isSudo
+    isStaff
   } = ctx;
   try {
-    if (!isSudo) {
+    if (!isStaff) {
       return repondre("Seuls les utilisateurs sudo peuvent utiliser cette commande");
     }
     const mode = arg[0]?.toLowerCase();
@@ -98,10 +98,10 @@ registerCommand({
     ms,
     repondre,
     arg,
-    isSudo
+    isStaff
   } = ctx;
   try {
-    if (!isSudo) {
+    if (!isStaff) {
       return repondre("❌ Seuls les utilisateurs *sudo* peuvent utiliser cette commande.");
     }
     const mode = arg[0]?.toLowerCase();

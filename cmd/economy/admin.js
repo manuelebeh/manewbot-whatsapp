@@ -16,10 +16,10 @@ registerCommand({
     auteur_Msg_Repondu,
     ms,
     repondre,
-    isSudo
+    isStaff
   } = ctx;
   await getInfosUtilisateur(auteur_Message);
-  if (!isSudo) {
+  if (!isStaff) {
     return repondre("Cette commande est réservée aux utilisateurs sudo.");
   }
   let recipientJid = null;
