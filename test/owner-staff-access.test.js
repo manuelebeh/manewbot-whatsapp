@@ -12,13 +12,6 @@ const { cmd } = require('../lib/commands');
 const waConfRow = { save: async () => {} };
 const WA_CONF = { findOrCreate: async () => [waConfRow] };
 const stubs = {
-  'cmd/economy/deps.js': {
-    getInfosUtilisateur: async () => ({}),
-    modifierSolde: async () => {},
-    resetEconomie: async () => true,
-    generateUserId: () => 'User-test',
-    ECONOMIE: { findOne: async () => ({}) },
-  },
   'cmd/status/deps.js': {
     registerCommand: require('../lib/commands').registerCommand,
     WA_CONF,
@@ -46,8 +39,6 @@ Module._load = function load(request, parent, isMain) {
   return originalLoad.call(this, request, parent, isMain);
 };
 try {
-  require('../cmd/economy/admin');
-  require('../cmd/economy/wallet');
   require('../cmd/status/toggles');
   require('../cmd/tools/menus/theme');
 } finally {
@@ -82,7 +73,7 @@ async function isAllowed(name, { isOwner = false, isSudo = false }) {
 }
 
 describe('accès owner/sudo', () => {
-  for (const name of ['don', 'resetaccount', 'lecture_status', 'dl_status', 'likestatus', 'theme']) {
+  for (const name of ['lecture_status', 'dl_status', 'likestatus', 'theme']) {
     it(`${name} : owner et sudo autorisés, autres refusés`, async () => {
       assert.equal(await isAllowed(name, { isOwner: true }), true, 'owner');
       assert.equal(await isAllowed(name, { isSudo: true }), true, 'sudo');

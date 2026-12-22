@@ -6,22 +6,12 @@ const {
   Ranks,
   Levelup
 } = require("../../database/rank");
-const {
-  changerPseudo,
-  ajouterUtilisateur,
-  getInfosUtilisateur
-} = require("../../database/economie");
 async function rankAndLevelUp(sock, chatJid, messageText, senderJid, pushName) {
   if (!messageText || !senderJid) {
     return;
   }
   try {
     const userId = senderJid;
-    const userInfo = await getInfosUtilisateur(userId);
-    if (!userInfo) {
-      await ajouterUtilisateur(userId, pushName || "utilisateur");
-    }
-    await changerPseudo(userId, pushName || "utilisateur");
     let rankRecord = await Ranks.findOne({
       where: {
         id: userId

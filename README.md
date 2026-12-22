@@ -300,7 +300,7 @@ Local checks: `npm test`, `npm run check:syntax`, `npm run lint`. CI runs those 
 
 ### Command structure
 
-Each category is a folder under `cmd/<category>/` with a barrel `index.js`, loaded by `lib/plugin.js` (16 categories, ~320 commands).
+Each category is a folder under `cmd/<category>/` with a barrel `index.js`, loaded by `lib/plugin.js` (15 categories, ~310 commands).
 
 | Directory | Purpose |
 |-----------|---------|
@@ -311,7 +311,6 @@ Each category is a folder under `cmd/<category>/` with a barrel `index.js`, load
 | `cmd/tools/` | capture, tempmail, devtools, menus · `tools/menus/` |
 | `cmd/games/` | tictactoe, anime-quizz, dmots · `games/wcg/` |
 | `cmd/search/` | img, web, entertainment, shazam |
-| `cmd/economy/` | wallet, banking, economy mini-games, admin |
 | `cmd/fun/` | text, quotes, ranks, fake |
 | `cmd/privacy/` | presence, bio, WhatsApp privacy settings |
 | `cmd/status/` | save, sendme, status toggles |

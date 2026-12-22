@@ -64,17 +64,6 @@ module.exports = {
     process.env.BOT_INFO_IMAGE_URL || 'https://files.catbox.moe/lojrxz.jpg',
   VIDEO_QUOTE_PLACEHOLDER_URL:
     process.env.VIDEO_QUOTE_PLACEHOLDER_URL || 'https://files.catbox.moe/8kvevz.jpg',
-  ECONOMY_PROFILE_FALLBACK_URL:
-    process.env.ECONOMY_PROFILE_FALLBACK_URL ||
-    'https://wallpapercave.com/uwp/uwp4820694.jpeg',
-  CARD_PARI_IMAGE_HAUT:
-    process.env.CARD_PARI_IMAGE_HAUT || 'https://files.catbox.moe/j0wmsd.jpg',
-  CARD_PARI_IMAGE_BAS:
-    process.env.CARD_PARI_IMAGE_BAS || 'https://files.catbox.moe/qizuxk.jpg',
-  CARD_PARI_IMAGE_GAUCHE:
-    process.env.CARD_PARI_IMAGE_GAUCHE || 'https://files.catbox.moe/lj7xmc.jpg',
-  CARD_PARI_IMAGE_DROITE:
-    process.env.CARD_PARI_IMAGE_DROITE || 'https://files.catbox.moe/dsfbhl.jpg',
   GETMYFB_PROCESS_URL:
     process.env.GETMYFB_PROCESS_URL || 'https://getmyfb.com/process',
   SSSTIK_BASE_URL: process.env.SSSTIK_BASE_URL || 'https://ssstik.io',

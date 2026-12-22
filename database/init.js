@@ -12,7 +12,6 @@ const { Antimention, Antimention_warnings } = require('./antimention');
 const { GroupSettings, Events2 } = require('./events');
 const { Warn, WarnConfig } = require('./warn');
 const { Ranks, Levelup } = require('./rank');
-const { ECONOMIE } = require('./economie');
 const { Sudo } = require('./sudo');
 const { Connect } = require('./connect');
 const { BotCmd } = require('./public_private_cmd');
@@ -39,7 +38,6 @@ const MODELS = [
   WarnConfig,
   Ranks,
   Levelup,
-  ECONOMIE,
   Sudo,
   Connect,
   BotCmd,
