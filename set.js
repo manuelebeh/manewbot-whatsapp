@@ -30,13 +30,7 @@ module.exports = {
   ACRCLOUD_HOST: process.env.ACRCLOUD_HOST || 'identify-eu-west-1.acrcloud.com',
   ACRCLOUD_ACCESS_KEY: process.env.ACRCLOUD_ACCESS_KEY || '',
   ACRCLOUD_ACCESS_SECRET: process.env.ACRCLOUD_ACCESS_SECRET || '',
-  /** Base URL API IA texte/image (ex. https://votre-proxy.example) */
-  AI_API_BASE: process.env.AI_API_BASE || '',
-  /** Base URL API secondaire (blackbox, claude, …) */
-  AI_TOXXIC_API_BASE: process.env.AI_TOXXIC_API_BASE || '',
-  /** Base URL API Llama */
-  AI_LLAMA_API_BASE: process.env.AI_LLAMA_API_BASE || '',
-  /** Capture d'écran web (défaut : AI_API_BASE si vide) */
+  /** Capture d'écran web */
   SSWEB_API_BASE: process.env.SSWEB_API_BASE || '',
   /** attp, ttp, effets image (ex. https://api-ovl.koyeb.app) */
   OVL_API_BASE: process.env.OVL_API_BASE || '',
@@ -55,8 +49,6 @@ module.exports = {
     process.env.YOUTUBE_DL_API_BASE || 'https://you-tube-dl-psi.vercel.app',
   /** API paroles (commande lyrics) */
   LYRICS_API_BASE: process.env.LYRICS_API_BASE || 'https://api.delirius.store',
-  /** Chatbot HTTP API (vide = chatbot désactivé côté réseau) */
-  CHATBOT_API_BASE: process.env.CHATBOT_API_BASE || '',
   WAIFU_PICS_API_BASE: process.env.WAIFU_PICS_API_BASE || 'https://api.waifu.pics/sfw',
   CATBOX_UPLOAD_URL: process.env.CATBOX_UPLOAD_URL || 'https://catbox.moe/user/api.php',
   DEFAULT_AVATAR_URL: process.env.DEFAULT_AVATAR_URL || 'https://files.catbox.moe/ulwqtr.jpg',

@@ -15,7 +15,6 @@ const { Ranks, Levelup } = require('./rank');
 const { ECONOMIE } = require('./economie');
 const { Sudo } = require('./sudo');
 const { Connect } = require('./connect');
-const { ChatbotConf } = require('./chatbot');
 const { BotCmd } = require('./public_private_cmd');
 const { StickCmds } = require('./stick_cmd');
 const { WA_CONF, WA_CONF2 } = require('./wa_conf');
@@ -43,7 +42,6 @@ const MODELS = [
   ECONOMIE,
   Sudo,
   Connect,
-  ChatbotConf,
   BotCmd,
   StickCmds,
   Mention,

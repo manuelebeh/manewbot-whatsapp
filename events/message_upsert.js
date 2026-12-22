@@ -11,7 +11,6 @@ const {
   autoread_msg,
   mention,
   antimention,
-  chatbot,
   antispam,
   autoreact_msg,
 } = require('./message_upsert_events');
@@ -111,16 +110,6 @@ async function message_upsert(upsert, sock) {
     lecture_status(sock, msg, chatJid);
     like_status(sock, msg, chatJid, botJid, senderJid);
     dl_status(sock, chatJid, msg, botJid);
-    chatbot(
-      chatJid,
-      isGroup,
-      ctx.messageText,
-      repondre,
-      resolvedMentions,
-      botJid,
-      owerlap.auteur_Msg_Repondu,
-      senderJid
-    );
     antidelete(sock, msg, senderJid, contentType, getMessage, chatJid, botJid);
     antimention(sock, chatJid, msg, isGroup, isAdmin, ctx.owerlap.verif_Bot_Admin, senderJid);
     antitag(sock, msg, chatJid, contentType, isGroup, ctx.owerlap.verif_Bot_Admin, isAdmin, senderJid);

@@ -2,7 +2,7 @@
 
 const { registerCommand } = require('./register');
 const { config, axios } = require('./deps');
-const { getAiBases, aiNotConfiguredMessage } = require('../../lib/ai-api');
+const { trimBase, serviceNotConfiguredMessage } = require('../../lib/service-urls');
 const { validatePublicHttpUrl } = require('../../lib/url-safety');
 
 registerCommand({
@@ -28,10 +28,10 @@ registerCommand({
       text: urlCheck.reason
     }, { quoted: ms });
   }
-  const { sswweb } = getAiBases(config);
+  const sswweb = trimBase(config.SSWEB_API_BASE);
   if (!sswweb) {
     return sock.sendMessage(chatJid, {
-      text: aiNotConfiguredMessage("SSWEB_API_BASE ou AI_API_BASE")
+      text: serviceNotConfiguredMessage("SSWEB_API_BASE")
     }, { quoted: ms });
   }
   try {

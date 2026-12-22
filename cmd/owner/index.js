@@ -8,7 +8,6 @@ registerCmdAclCommands({ set_cmd, del_cmd, list_cmd });
 require('./messages');
 require('./tools');
 require('./system');
-require('./chatbot');
 require('./ban');
 require('./sudo');
 require('./wa-conf');

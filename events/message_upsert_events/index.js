@@ -13,7 +13,6 @@ const { antibot } = require('./antibot');
 const { getJid } = require('./cache_jid');
 const { mention } = require('./mention');
 const { antimention } = require('./antimention');
-const { chatbot } = require('./chatbot');
 const { antispam } = require('./antispam');
 
 module.exports = {
@@ -29,7 +28,6 @@ module.exports = {
   getJid,
   mention,
   antimention,
-  chatbot,
   antispam,
   autoread_msg,
   autoreact_msg,

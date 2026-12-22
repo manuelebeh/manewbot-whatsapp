@@ -300,7 +300,7 @@ Local checks: `npm test`, `npm run check:syntax`, `npm run lint`. CI runs those 
 
 ### Command structure
 
-Each category is a folder under `cmd/<category>/` with a barrel `index.js`, loaded by `lib/plugin.js` (17 categories, ~330 commands).
+Each category is a folder under `cmd/<category>/` with a barrel `index.js`, loaded by `lib/plugin.js` (16 categories, ~320 commands).
 
 | Directory | Purpose |
 |-----------|---------|
@@ -313,7 +313,6 @@ Each category is a folder under `cmd/<category>/` with a barrel `index.js`, load
 | `cmd/search/` | img, web, entertainment, shazam |
 | `cmd/economy/` | wallet, banking, economy mini-games, admin |
 | `cmd/fun/` | text, quotes, ranks, fake |
-| `cmd/ai/` | gpt, dalle, gemini, llama, claude, copilot, … |
 | `cmd/privacy/` | presence, bio, WhatsApp privacy settings |
 | `cmd/status/` | save, sendme, status toggles |
 | `cmd/system/` | setvar, checkupdate, update |
@@ -402,7 +401,6 @@ Keep `auth/` out of git (already ignored), with tight file permissions and encry
 | `ENABLE_HEALTH_CHECK` | `false` on VPS unless you want a local probe on `127.0.0.1` |
 | API keys / `*_API_BASE` | From `.env` (see `.env.example`); empty means those commands stay off |
 | `TELEGRAM_BOT_TOKEN` | Needed for `tgs` (owner). Never commit it; revoke on BotFather if it leaked |
-| `CHATBOT_API_BASE` | Chatbot GET URL (`?user_id=&text=`). Empty skips external calls |
 | `WAIFU_PICS_API_BASE`, `EPHOTO360_BASE`, `CATBOX_UPLOAD_URL`, … | Media URL overrides in `.env.example` |
 
 ### Git history and secrets
