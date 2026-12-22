@@ -33,8 +33,7 @@ registerCommand({
     }
     await bot.sendMessage(jid, {
       image: {
-        // `url` n'existe pas (le champ est `href`) : comportement d'origine.
-            url: (imageCheck as { url?: string }).url!
+        url: imageCheck.href
       },
       caption: message
     }, {

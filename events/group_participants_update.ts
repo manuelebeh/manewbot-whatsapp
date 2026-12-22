@@ -42,8 +42,7 @@ async function group_participants_update(participantUpdate: ParticipantsUpdate, 
     const demoteAlert = eventSettings?.demoteAlert || 'non';
 
     for (const participant of participantUpdate.participants) {
-      // Sans numéro, `participant` reste un objet et `split` échoue : comportement d'origine.
-      const memberJid = (participant.phoneNumber || participant) as string;
+      const memberJid = participant.phoneNumber || participant.id;
       const authorJid = participantUpdate.author;
       const authorMention = authorJid ? '@' + authorJid.split('@')[0] : 'quelqu’un';
       const memberMention = '@' + memberJid.split('@')[0];

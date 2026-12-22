@@ -1,6 +1,5 @@
 import { child as createChild } from '../../lib/logger.ts';
 import { registerCommand } from '../../lib/commands.ts';
-import type { AnyMessageContent } from '@whiskeysockets/baileys';
 
 const logger = createChild('group/profile');
 
@@ -22,7 +21,7 @@ registerCommand({
     });
   } catch (err) {
     logger.error({ err }, "Erreur lors de l'obtention de la photo de profil");
-    await sock.sendMessage(chatJid, "Désolé, je n'ai pas pu obtenir la photo de profil du groupe." as unknown as AnyMessageContent, {
+    await sock.sendMessage(chatJid, { text: "Désolé, je n'ai pas pu obtenir la photo de profil du groupe." }, {
       quoted: ctx.ms
     });
   }

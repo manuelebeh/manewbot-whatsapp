@@ -14,7 +14,7 @@ function resolveEphotoUrl(urlOrPath: string) {
   return base + pathPart;
 }
 
-function addTextproCommand(commandName: string, urlOrPath: string, textType?: number) {
+function addTextproCommand(commandName: string, urlOrPath: string, textType: 1 | 2) {
   const url = resolveEphotoUrl(urlOrPath);
   registerCommand({
     nom_cmd: commandName,

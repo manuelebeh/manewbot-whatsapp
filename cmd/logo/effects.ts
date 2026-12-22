@@ -48,5 +48,5 @@ addTextproCommand("blackpink3", "/create-a-blackpink-neon-logo-text-effect-onlin
 addTextproCommand("onepiece", "/create-one-piece-facebook-cover-online-553.html", 1);
 addTextproCommand("dragonball2", "/free-online-dragon-ball-facebook-cover-photos-maker-443.html", 1);
 addTextproCommand("football2", "/text-on-shirt-club-real-madrid-267.html", 2);
-addTextproCommand("football3", "/create-football-shirt-messi-barca-online-268.html");
+addTextproCommand("football3", "/create-football-shirt-messi-barca-online-268.html", 2);
 addTextproCommand("futuris", "/light-text-effect-futuristic-technology-style-648.html", 1);
