@@ -33,7 +33,7 @@
 
 Pairing uses a local Baileys QR code:
 
-1. Run `node bot.js`
+1. Run `node bot.ts`
 2. Scan the QR shown in the terminal (WhatsApp → Linked devices → Link a device)
 3. Session files land in `auth/principale/`
 
@@ -51,9 +51,9 @@ Later starts reuse that session; no new QR unless you wipe `auth/`.
 - Quick deploy: [Deploy on Heroku](https://dashboard.heroku.com/new?template=https://github.com/manuelebeh/manewbot-whatsapp)
 
 #### <img src="https://img.shields.io/badge/Panel-grey?style=for-the-badge&logo=windows-terminal&logoColor=white" height="28" />
-- Set up a server (Node.js 22+)
-- Entry point: `bot.js` (or use the panel script below to clone the repo and run `bot.js`)
-- Run `npm install` then `node bot.js` or `npm start` (PM2)
+- Set up a server (Node.js 22.18+, which runs TypeScript directly, no build step)
+- Entry point: `bot.ts` (or use the panel script below to clone the repo and run `bot.ts`)
+- Run `npm install` then `node bot.ts` or `npm start` (PM2)
 
 #### <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" height="28" />
 - Add a `.env` file
@@ -112,7 +112,7 @@ Run one container per `auth/` and DB volume. Sharing them trips the `.bot.pid` l
 ---
 
 <details>
-  <summary>Panel script (clone + PM2 / node bot.js)</summary>
+  <summary>Panel script (clone + PM2 / node bot.ts)</summary>
 
 ```js
 const { spawnSync, spawn } = require('child_process');
@@ -163,7 +163,7 @@ function validateSetup() {
 }
 
 function launchApp() {
-  const pm2 = spawn('npx', ['pm2', 'start', 'bot.js', '--name', 'manewbot', '--attach'], {
+  const pm2 = spawn('npx', ['pm2', 'start', 'bot.ts', '--interpreter', 'node', '--name', 'manewbot', '--attach'], {
     cwd: 'manewbot',
     stdio: ['pipe', 'pipe', 'pipe'],
   });
@@ -199,7 +199,7 @@ function launchApp() {
 }
 
 function startNodeFallback() {
-  const child = spawn('node', ['bot.js'], { cwd: 'manewbot', stdio: 'inherit' });
+  const child = spawn('node', ['bot.ts'], { cwd: 'manewbot', stdio: 'inherit' });
 
   child.on('exit', (code) => {
     const now = Date.now();
@@ -231,7 +231,7 @@ On every push / PR to `main` or `master`:
 
 1. `npm ci`
 2. `npm run check:secrets`
-3. `npm run check:syntax`
+3. `npm run typecheck` (strict TypeScript; shared types in `types/`)
 4. `npm test`
 5. `npm run lint`
 
@@ -239,8 +239,8 @@ On every push / PR to `main` or `master`:
 
 ```bash
 npm install
-npm run check:secrets && npm run check:syntax && npm test && npm run lint
-node bot.js
+npm run check:secrets && npm run typecheck && npm test && npm run lint
+node bot.ts
 ```
 
 </details>
@@ -296,17 +296,17 @@ To remove a secondary account, use the matching owner command. The `auth/<number
 
 In groups listed in `RESTRICTED_GROUPS`, only the owner, sudo users, and JIDs in `RESTRICTED_GROUP_ALLOWLIST` can talk to the bot (including passive handlers).
 
-Local checks: `npm test`, `npm run check:syntax`, `npm run lint`. CI runs those plus `check:secrets` (see `.github/workflows/ci.yml`).
+Local checks: `npm test`, `npm run typecheck`, `npm run lint`. CI runs those plus `check:secrets` (see `.github/workflows/ci.yml`).
 
 ### Command structure
 
-Each category is a folder under `cmd/<category>/` with a barrel `index.js`, loaded by `lib/plugin.js` (15 categories, ~310 commands).
+Each category is a folder under `cmd/<category>/` with a barrel `index.ts`, loaded by `lib/plugin.ts` (15 categories, ~310 commands).
 
 | Directory | Purpose |
 |-----------|---------|
 | `cmd/owner/` | Owner (ban, sudo, sessions, …) · `owner/ban/` |
 | `cmd/group/` | Tagging, polls, welcome, antimodules · `group/moderation/`, `group/settings/` |
-| `cmd/conversion/` | Stickers, image-edit, ffmpeg, video-quote, TTS (`lib/google-tts.js`) |
+| `cmd/conversion/` | Stickers, image-edit, ffmpeg, video-quote, TTS (`lib/google-tts.ts`) |
 | `cmd/download/` | YouTube, TikTok, Instagram, Facebook, Twitter, APK |
 | `cmd/tools/` | capture, tempmail, devtools, menus · `tools/menus/` |
 | `cmd/games/` | tictactoe, anime-quizz, dmots · `games/wcg/` |
@@ -316,7 +316,7 @@ Each category is a folder under `cmd/<category>/` with a barrel `index.js`, load
 | `cmd/status/` | save, sendme, status toggles |
 | `cmd/system/` | setvar, checkupdate, update |
 | `cmd/logo/` | ephoto360 text effects (`logovintage`, `logospace`, …) |
-| `cmd/reaction/` | GIF reactions (waifu.pics) · `captions.js` |
+| `cmd/reaction/` | GIF reactions (waifu.pics) · `captions.ts` |
 | `cmd/image_edits/` | Image effects via OVL API |
 | `cmd/fx_audio/` | ffmpeg audio filters |
 
@@ -324,15 +324,14 @@ Each category is a folder under `cmd/<category>/` with a barrel `index.js`, load
 
 | Path | Purpose |
 |------|---------|
-| `cmd/<cat>/register.js` | `registerCommand` (lightweight) |
-| `cmd/<cat>/deps.js` or `media.js` | Heavy category dependencies |
+| `cmd/<cat>/register.ts` | `registerCommand` (lightweight) |
+| `cmd/<cat>/deps.ts` or `media.ts` | Heavy category dependencies |
 | `lib/dl/` | Social media download scrapers |
 | `lib/message-upsert/` | Message / view-once context |
-| `lib/run-command.js` | ACL (public/private mode, bans, onlyadmins) |
-| `packages/baileys-cjs/` | Baileys (local CJS dependency) |
+| `lib/run-command.ts` | ACL (public/private mode, bans, onlyadmins) |
 | `events/group_participants/` | Welcome/goodbye, promote/demote |
 
-Each command file imports only what it needs (`register` + `deps`, or named modules like `textpro.js`, `audio-fx.js`, …). `lib/style.js` re-exports `style-apply.js` and `style-maps.js`.
+Each command file imports only what it needs (`register` + `deps`, or named modules like `textpro.ts`, `audio-fx.ts`, …). `lib/style.ts` re-exports `style-apply.ts` and `style-maps.ts`.
 
 </details>
 
@@ -354,7 +353,7 @@ Check locally or in CI:
 
 ```bash
 npm run check:secrets
-# or: node --test test/gitignore-secrets.test.js
+# or: node --test test/gitignore-secrets.test.ts
 ```
 
 ### Encrypted backups
@@ -418,10 +417,10 @@ Deleting a key from current files does not erase it from old commits.
 - `fetch_sc`: owner only, and only validated public URLs (blocks private-network SSRF).
 - `update`: `git stash` then `pull --ff-only` (no `reset --hard`).
 
-After editing `.env`, restart the process (`node bot.js`, systemd, or PM2). A WhatsApp reconnect reloads commands but not `dotenv`.
+After editing `.env`, restart the process (`node bot.ts`, systemd, or PM2). The code is ES modules: commands are loaded once, so changes in `cmd/` or `.env` need a restart.
 
 ```bash
-npm run check:secrets && npm run check:syntax && npm test && npm run lint   # before deploy
+npm run check:secrets && npm run typecheck && npm test && npm run lint   # before deploy
 ./scripts/backup-secrets.sh         # encrypted backup of auth/ + .env
 ```
 

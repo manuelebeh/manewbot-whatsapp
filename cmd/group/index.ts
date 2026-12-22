@@ -1,0 +1,10 @@
+import './tagging.ts';
+import './polls.ts';
+import './settings.ts';
+import './profile.ts';
+import './vcf.ts';
+import './moderation.ts';
+import './join-requests.ts';
+import './antimodules.ts';
+import './welcome-goodbye.ts';
+import './event-toggles.ts';

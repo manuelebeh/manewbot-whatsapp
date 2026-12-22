@@ -2,16 +2,16 @@
   "name": "Manewbot",
   "version": "2.1.3",
   "description": "Bot WhatsApp multi-appareil, Manewbot par Manewbie",
-  "main": "bot.js",
-  "type": "commonjs",
+  "main": "bot.ts",
+  "type": "module",
   "scripts": {
-    "start": "pm2 start bot.js --attach --name manewbot",
+    "start": "pm2 start bot.ts --interpreter node --attach --name manewbot",
     "stop": "pm2 stop all",
-    "bot": "node bot.js",
-    "test": "node --test test/*.test.js",
-    "check:syntax": "node scripts/check-syntax.js",
+    "bot": "node bot.ts",
+    "test": "node --experimental-test-module-mocks --test test/*.test.ts",
     "check:secrets": "bash scripts/check-secrets-git.sh",
-    "lint": "eslint . --quiet"
+    "lint": "eslint . --quiet",
+    "typecheck": "tsc -p ."
   },
   "keywords": [
     "Manewbot",
@@ -22,14 +22,14 @@
   "author": "Manuelebeh",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0 <23.0.0"
+    "node": ">=22.18.0 <23.0.0"
   },
   "volta": {
     "node": "22.22.3"
   },
   "dependencies": {
     "@vitalets/google-translate-api": "^9.2.1",
-    "@whiskeysockets/baileys": "file:./packages/baileys-cjs",
+    "@whiskeysockets/baileys": "7.0.0-rc13",
     "acrcloud": "^1.4.0",
     "adm-zip": "^0.6.1",
     "axios": "1.20.0",
@@ -37,6 +37,7 @@
     "cookie": "^1.0.2",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "node-fetch": "^2.7.0",
     "pg": "^8.16.3",
     "pino": "^9.7.0",
     "pm2": "^7.0.4",
@@ -49,8 +50,14 @@
     "wikipedia": "^2.1.2"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/node-fetch": "^2.6.13",
+    "@types/qrcode-terminal": "^0.12.2",
     "eslint": "^9.39.4",
-    "globals": "^16.5.0"
+    "globals": "^16.5.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "sharp": "0.35.4",

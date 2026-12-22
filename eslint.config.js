@@ -1,24 +1,22 @@
-'use strict';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-const globals = require('globals');
-
-module.exports = [
+export default [
   {
     ignores: [
       'node_modules/**',
-      'packages/**',
       'downloads/**',
       'sessions/**',
       'auth/**',
-      'lib/style-maps.js',
+      'lib/style-maps.ts',
       'scripts/**',
     ],
   },
   {
-    files: ['**/*.js'],
+    files: ['**/*.js', '**/*.ts'],
     languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: 'commonjs',
+      ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: {
         ...globals.node,
       },
@@ -33,7 +31,18 @@ module.exports = [
     },
   },
   {
-    files: ['test/**/*.js'],
+    files: ['**/*.ts'],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { '@typescript-eslint': tseslint.plugin },
+    rules: {
+      // TypeScript vérifie déjà les identifiants non définis.
+      'no-undef': 'off',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+    },
+  },
+  {
+    files: ['test/**/*.ts'],
     rules: { 'no-console': 'off' },
   },
 ];

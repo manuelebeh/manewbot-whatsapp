@@ -1,0 +1,10 @@
+import './test.ts';
+import './menus.ts';
+import './viewonce.ts';
+import './status.ts';
+import './translate.ts';
+import './capture.ts';
+import './system.ts';
+import './mail.ts';
+import './devtools.ts';
+import './info.ts';

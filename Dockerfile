@@ -12,7 +12,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-COPY packages/baileys-cjs ./packages/baileys-cjs
 RUN npm ci --omit=dev
 
 COPY . .
@@ -32,4 +31,4 @@ VOLUME ["/app/auth"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
   CMD node -e "const e=process.env.ENABLE_HEALTH_CHECK==='true';if(!e)process.exit(0);const p=+(process.env.HEALTH_PORT||process.env.PORT||3000);require('http').get('http://127.0.0.1:'+p,r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
 
-CMD ["node", "bot.js"]
+CMD ["node", "bot.ts"]
