@@ -235,7 +235,7 @@ On every push / PR to `main` or `master`:
 4. `npm test`
 5. `npm run lint`
 
-**Local prerequisites** (ffmpeg for some audio/video commands):
+**Local prerequisites** (ffmpeg for some audio/video commands). Video stickers need an ffmpeg built with libwebp: the Debian/Ubuntu package (used by the Docker image) has it; check yours with `ffmpeg -encoders | grep webp` (on macOS, use `ffmpeg-full` from Homebrew and point `FFMPEG_PATH` to it):
 
 ```bash
 npm install
