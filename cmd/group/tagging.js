@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { Sticker, StickerTypes } from 'wa-sticker-formatter';
+import { registerCommand } from '../../lib/commands.js';
 
-const logger = require('../../lib/logger').child('group/tagging');
-const { Sticker, StickerTypes } = require('wa-sticker-formatter');
-const { registerCommand } = require('../../lib/commands');
+const logger = createChild('group/tagging');
 
 registerCommand({
   nom_cmd: "tagall",

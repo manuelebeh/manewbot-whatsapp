@@ -1,4 +1,2 @@
-'use strict';
-
-require('./media');
-require('./toggles');
+import './media.js';
+import './toggles.js';

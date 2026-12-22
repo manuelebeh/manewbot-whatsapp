@@ -1,8 +1,6 @@
-'use strict';
-
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const { extensionFromMime } = require('../lib/mime-ext');
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { extensionFromMime } from '../lib/mime-ext.js';
 
 describe('mime-ext', () => {
   it('maps common WhatsApp mime types', () => {

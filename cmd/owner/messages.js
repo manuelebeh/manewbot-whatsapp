@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner } from '../../lib/require-owner.js';
 
-const logger = require('../../lib/logger').child('owner/messages');
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner } = require('../../lib/require-owner');
+const logger = createChild('owner/messages');
 
 registerCommand(
   {

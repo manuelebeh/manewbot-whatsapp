@@ -1,6 +1,6 @@
-const {
-  WA_CONF
-} = require("../../database/wa_conf");
+import {
+  WA_CONF,
+} from '../../database/wa_conf.js';
 async function presence(sock, chatJid) {
   const config = await WA_CONF.findOne({
     where: {
@@ -17,4 +17,4 @@ async function presence(sock, chatJid) {
     }
   }
 }
-module.exports = { presence };
+export { presence };

@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../lib/logger.js';
+import fs from 'fs';
+import { Sequelize } from 'sequelize';
+import config from '../set.js';
 
-const logger = require('../lib/logger').child('sequelize');
-const fs = require('fs');
-const { Sequelize } = require('sequelize');
-const config = require('../set');
+const logger = createChild('sequelize');
 
 const db = config.DATABASE;
 
@@ -42,4 +42,4 @@ const sequelize = db
       logging: false,
     });
 
-module.exports = sequelize;
+export default sequelize;

@@ -1,3 +1,1 @@
-'use strict';
-
-require('./canvacord');
+import './canvacord.js';

@@ -1,15 +1,13 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   getAdminJids,
   getKickallAllowed,
   canRunKickall,
   filterKickableMembers,
   moderationDeniedText,
-} = require('../lib/group-moderation');
+} from '../lib/group-moderation.js';
 
 const participants = [
   { jid: '33611111111@s.whatsapp.net', admin: 'superadmin' },

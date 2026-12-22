@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../../../lib/commands.js';
+import { Bans, OnlyAdmins } from '../../../database/ban.js';
+import { requireOwner, ownerReply } from '../../../lib/require-owner.js';
 
-const logger = require('../../../lib/logger').child('owner/ban/deblock');
-const { registerCommand } = require('../../../lib/commands');
-const { Bans, OnlyAdmins } = require('../../../database/ban');
-const { requireOwner, ownerReply } = require('../../../lib/require-owner');
+const logger = createChild('owner/ban/deblock');
 const OWNER_DENIED = "Vous n'avez pas le droit d'exécuter cette commande.";
 
 registerCommand(

@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { config, updateEnvFile, fs, path, ENV_FILE, CONFIG_ENV_FILE, formatConfigValue, isAllowedEnvKey, writeConfigEnv } from './deps.js';
 
-const logger = require('../../lib/logger').child('system/env-vars');
-const { registerCommand } = require('./register');
-const { config, updateEnvFile, fs, path, ENV_FILE, CONFIG_ENV_FILE, formatConfigValue, isAllowedEnvKey, writeConfigEnv } = require('./deps');
+const logger = createChild('system/env-vars');
 
 registerCommand({
   nom_cmd: "setvar",

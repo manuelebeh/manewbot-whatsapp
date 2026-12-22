@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import fs from 'fs';
+import { registerCommand } from '../../lib/commands.js';
+import { runFfmpeg } from '../../lib/ffmpeg.js';
 
-const logger = require('../../lib/logger').child('fx_audio/audio-fx');
-const fs = require('fs');
-const { registerCommand } = require('../../lib/commands');
-const { runFfmpeg } = require('../../lib/ffmpeg');
+const logger = createChild('fx_audio/audio-fx');
 
 function addAudioEffectCommand(commandName, ffmpegArgs) {
   registerCommand({
@@ -48,4 +48,4 @@ function addAudioEffectCommand(commandName, ffmpegArgs) {
   });
 }
 
-module.exports = { registerCommand, fs, runFfmpeg, addAudioEffectCommand };
+export { registerCommand, fs, runFfmpeg, addAudioEffectCommand };

@@ -1,8 +1,6 @@
-'use strict';
-
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const { formatConfigValue } = require('../lib/config-display');
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { formatConfigValue } from '../lib/config-display.js';
 
 describe('config-display', () => {
   it('masks DATABASE entirely', () => {

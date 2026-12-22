@@ -1,13 +1,11 @@
-'use strict';
-
-const { registerCommand } = require('../register');
-const {
+import { registerCommand } from '../register.js';
+import {
   normalizeWord,
   shuffleWord,
   pickWord,
   loadWordList,
   wordsForRound,
-} = require('./helpers');
+} from './helpers.js';
 
 registerCommand({
   nom_cmd: "dmots",

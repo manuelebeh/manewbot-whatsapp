@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { fbdl, axios, resolveArgsWithLink } from './deps.js';
 
-const logger = require('../../lib/logger').child('download/facebook');
-const { registerCommand } = require('./register');
-const { fbdl, axios, resolveArgsWithLink } = require('./deps');
+const logger = createChild('download/facebook');
 
 registerCommand({
   nom_cmd: "fbdl",

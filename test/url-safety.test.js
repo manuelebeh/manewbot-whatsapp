@@ -1,11 +1,9 @@
-'use strict';
-
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const {
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import {
   validatePublicHttpUrl,
   validateRemoteMediaUrl,
-} = require('../lib/url-safety');
+} from '../lib/url-safety.js';
 
 describe('url-safety', () => {
   it('accepts public https URLs', () => {

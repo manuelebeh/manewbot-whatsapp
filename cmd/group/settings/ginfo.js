@@ -1,8 +1,6 @@
-'use strict';
+import { registerCommand } from '../../../lib/commands.js';
 
-const { registerCommand } = require('../../../lib/commands');
-
-const { getGroupMetadata } = require('../../../lib/groupe_cache');
+import { getGroupMetadata } from '../../../lib/groupe_cache.js';
 
 registerCommand({
   nom_cmd: "ginfo",

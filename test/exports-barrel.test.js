@@ -1,11 +1,11 @@
-'use strict';
-
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import * as upsertEvents from '../events/message_upsert_events/index.js';
+import * as events from '../events/index.js';
 
 describe('exports-barrel', () => {
   it('message_upsert_events barrel exports only functions', () => {
-    const barrel = require('../events/message_upsert_events');
+    const barrel = upsertEvents;
     for (const [name, fn] of Object.entries(barrel)) {
       assert.equal(typeof fn, 'function', `${name} must be a function`);
     }
@@ -14,7 +14,7 @@ describe('exports-barrel', () => {
   });
 
   it('events index exports only functions', () => {
-    const barrel = require('../events');
+    const barrel = events;
     const expected = [
       'message_upsert',
       'group_participants_update',

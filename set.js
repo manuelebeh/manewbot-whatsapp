@@ -1,10 +1,8 @@
-'use strict';
-
-const dotenv = require('dotenv');
+import dotenv from 'dotenv';
 
 dotenv.config({ override: true, quiet: true });
 
-module.exports = {
+export default {
   PREFIXE: process.env.PREFIXE || '.',
   NOM_OWNER: process.env.NOM_OWNER || '',
   NUMERO_OWNER: process.env.NUMERO_OWNER || '',

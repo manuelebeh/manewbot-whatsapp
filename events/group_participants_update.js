@@ -1,11 +1,11 @@
-'use strict';
+import { child as createChild } from '../lib/logger.js';
+import { GroupSettings, Events2 } from '../database/events.js';
+import { Sudo } from '../database/sudo.js';
+import { getGroupMetadata, isRateLimitError } from '../lib/groupe_cache.js';
+import { envoyerWelcomeGoodbye } from './group_participants/welcome-goodbye-send.js';
+import { handlePromoteDemote } from './group_participants/promote-demote.js';
 
-const logger = require('../lib/logger').child('group_participants_update');
-const { GroupSettings, Events2 } = require('../database/events');
-const { Sudo } = require('../database/sudo');
-const { getGroupMetadata, isRateLimitError } = require('../lib/groupe_cache');
-const { envoyerWelcomeGoodbye } = require('./group_participants/welcome-goodbye-send');
-const { handlePromoteDemote } = require('./group_participants/promote-demote');
+const logger = createChild('group_participants_update');
 
 async function getSudoUserIds() {
   try {
@@ -96,4 +96,4 @@ async function group_participants_update(participantUpdate, sock) {
   }
 }
 
-module.exports = { group_participants_update };
+export { group_participants_update };

@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand, cmd } from './register.js';
+import { fs, path, os, axios, config, translate, prefixe, WA_CONF, TempMail, spawn, AdmZip, pkg, stylize, contextInfo } from './deps.js';
 
-const logger = require('../../lib/logger').child('tools/viewonce');
-const { registerCommand, cmd } = require('./register');
-const { fs, path, os, axios, config, translate, prefixe, WA_CONF, TempMail, spawn, AdmZip, pkg, stylize, contextInfo } = require('./deps');
+const logger = createChild('tools/viewonce');
 
 registerCommand({
   nom_cmd: "vv",

@@ -1,6 +1,6 @@
-const {
-  WA_CONF
-} = require("../../database/wa_conf");
+import {
+  WA_CONF,
+} from '../../database/wa_conf.js';
 async function lecture_status(sock, msg, chatJid) {
   const config = await WA_CONF.findOne({
     where: {
@@ -13,4 +13,4 @@ async function lecture_status(sock, msg, chatJid) {
     }
   }
 }
-module.exports = { lecture_status };
+export { lecture_status };

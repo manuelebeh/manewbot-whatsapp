@@ -1,13 +1,13 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import axios from 'axios';
+import * as cheerio from 'cheerio';
+import { Sticker, StickerTypes } from 'wa-sticker-formatter';
+import config from '../../set.js';
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner, ownerReply } from '../../lib/require-owner.js';
+import { validatePublicHttpUrl, resolveAndValidateUrl } from '../../lib/url-safety.js';
 
-const logger = require('../../lib/logger').child('owner/tools');
-const axios = require('axios');
-const cheerio = require('cheerio');
-const { Sticker, StickerTypes } = require('wa-sticker-formatter');
-const config = require('../../set');
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner, ownerReply } = require('../../lib/require-owner');
-const { validatePublicHttpUrl, resolveAndValidateUrl } = require('../../lib/url-safety');
+const logger = createChild('owner/tools');
 
 const OWNER_DENIED = "❌ Vous n'avez pas le droit d'exécuter cette commande.";
 

@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner, ownerReply } = require('../../lib/require-owner');
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner, ownerReply } from '../../lib/require-owner.js';
 
 registerCommand(
   {

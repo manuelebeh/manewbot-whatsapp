@@ -1,12 +1,14 @@
-const logger = require('../../lib/logger').child('rank_levelup');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   levels,
-  calculateLevel
-} = require("../../database/levels");
-const {
+  calculateLevel,
+} from '../../database/levels.js';
+import {
   Ranks,
-  Levelup
-} = require("../../database/rank");
+  Levelup,
+} from '../../database/rank.js';
+
+const logger = createChild('rank_levelup');
 async function rankAndLevelUp(sock, chatJid, messageText, senderJid, pushName) {
   if (!messageText || !senderJid) {
     return;
@@ -50,4 +52,4 @@ async function rankAndLevelUp(sock, chatJid, messageText, senderJid, pushName) {
     logger.error({ err }, "Erreur dans rankAndLevelUp");
   }
 }
-module.exports = { rankAndLevelUp };
+export { rankAndLevelUp };

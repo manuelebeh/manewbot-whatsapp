@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand } = require('./register');
-const { axios, config, searchImages } = require('./deps');
+import { registerCommand } from './register.js';
+import { axios, config, searchImages } from './deps.js';
 
 registerCommand({
   nom_cmd: "img",

@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const GroupSettings = sequelize.define("GroupSettings", {
   id: {
     type: DataTypes.STRING,
@@ -52,7 +52,7 @@ const Events2 = sequelize.define("Events2", {
   tableName: "events2",
   timestamps: false
 });
-module.exports = {
-  GroupSettings: GroupSettings,
-  Events2: Events2
+export {
+  GroupSettings,
+  Events2,
 };

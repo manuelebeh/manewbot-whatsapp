@@ -1,13 +1,13 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import config from '../../set.js';
+import axios from 'axios';
+import fs from 'fs';
+import { runFfmpeg } from '../../lib/ffmpeg.js';
+import { validateRemoteMediaUrl } from '../../lib/url-safety.js';
+import { generateCaption } from './captions.js';
 
-const logger = require('../../lib/logger').child('reaction/deps');
-const { registerCommand } = require('../../lib/commands');
-const config = require('../../set');
-const axios = require('axios');
-const fs = require('fs');
-const { runFfmpeg } = require('../../lib/ffmpeg');
-const { validateRemoteMediaUrl } = require('../../lib/url-safety');
-const { generateCaption } = require('./captions');
+const logger = createChild('reaction/deps');
 
 const reactionActions = {
   embeter: 'bully',
@@ -89,7 +89,7 @@ function addReactionCommand(commandName, action) {
   });
 }
 
-module.exports = {
+export {
   registerCommand,
   axios,
   fs,

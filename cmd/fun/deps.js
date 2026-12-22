@@ -1,10 +1,8 @@
-'use strict';
+import fancy from '../../lib/style.js';
+import config from '../../set.js';
+import fs from 'fs';
+import axios from 'axios';
+import { levels } from '../../database/levels.js';
+import { Ranks } from '../../database/rank.js';
 
-const fancy = require('../../lib/style');
-const config = require('../../set');
-const fs = require('fs');
-const axios = require('axios');
-const { levels } = require('../../database/levels');
-const { Ranks } = require('../../database/rank');
-
-module.exports = { fancy, config, fs, axios, levels, Ranks };
+export { fancy, config, fs, axios, levels, Ranks };

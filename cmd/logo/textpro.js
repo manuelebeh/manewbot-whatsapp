@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import config from '../../set.js';
+import { textmaker } from '../../lib/textmaker.js';
 
-const logger = require('../../lib/logger').child('logo/textpro');
-const { registerCommand } = require('../../lib/commands');
-const config = require('../../set');
-const { textmaker } = require('../../lib/textmaker');
+const logger = createChild('logo/textpro');
 
 function resolveEphotoUrl(urlOrPath) {
   if (urlOrPath.startsWith('http://') || urlOrPath.startsWith('https://')) {
@@ -80,4 +80,4 @@ function addTextproCommand(commandName, urlOrPath, textType) {
   });
 }
 
-module.exports = { registerCommand, textmaker, addTextproCommand };
+export { registerCommand, textmaker, addTextproCommand };

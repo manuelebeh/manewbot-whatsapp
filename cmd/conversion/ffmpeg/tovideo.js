@@ -1,8 +1,6 @@
-'use strict';
-
-const { registerCommand } = require('../register');
-const { fs, path, os, spawn, fusionCache } = require('../media');
-const { probeMediaDuration } = require('../../../lib/ffmpeg');
+import { registerCommand } from '../register.js';
+import { fs, path, os, spawn, fusionCache } from '../media.js';
+import { probeMediaDuration } from '../../../lib/ffmpeg.js';
 
 registerCommand({
   nom_cmd: "tovideo",

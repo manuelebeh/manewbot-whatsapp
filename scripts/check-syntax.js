@@ -1,11 +1,9 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
+import { spawnSync } from 'child_process';
 
-const fs = require('fs');
-const path = require('path');
-const { spawnSync } = require('child_process');
-
-const ROOT = path.join(__dirname, '..');
-const SKIP = new Set(['node_modules', 'packages', '.git', 'downloads', 'sessions']);
+const ROOT = path.join(import.meta.dirname, '..');
+const SKIP = new Set(['node_modules', '.git', 'downloads', 'sessions']);
 
 function walk(dir, out = []) {
   for (const name of fs.readdirSync(dir)) {

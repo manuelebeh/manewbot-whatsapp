@@ -1,17 +1,17 @@
-'use strict';
+import { delay, DisconnectReason } from '@whiskeysockets/baileys';
+import { decodeJid } from '../lib/jid.js';
+import pkg from '../package.json' with { type: 'json' };
+import config from '../set.js';
+import { manage_env } from '../lib/manage_env.js';
+import { loadCommands } from '../lib/plugin.js';
+import { installMissingDependencies } from '../lib/install-missing-deps.js';
+import * as evt from '../lib/commands.js';
 
-const { delay, DisconnectReason } = require('@whiskeysockets/baileys');
-const { decodeJid } = require('../lib/jid');
-const pkg = require('../package.json');
-const config = require('../set');
-const { manage_env } = require('../lib/manage_env');
-const { reloadCommands } = require('../lib/plugin');
-const { installMissingDependencies } = require('../lib/install-missing-deps');
-const evt = require('../lib/commands');
+import { buildForwardContextInfo } from '../lib/forward-context.js';
 
-const { buildForwardContextInfo } = require('../lib/forward-context');
+import { child as createChild } from '../lib/logger.js';
 
-const logger = require('../lib/logger').child('connexion');
+const logger = createChild('connexion');
 
 let restartCount = 0;
 let wasOpen = false;
@@ -62,7 +62,7 @@ async function connection_update(
       await manage_env();
       logger.debug('Variables d\'environnement synchronisées');
       await installMissingDependencies();
-      await reloadCommands();
+      await loadCommands();
       await delay(1000);
 
       if (!wasOpen) {
@@ -106,4 +106,4 @@ async function connection_update(
   }
 }
 
-module.exports = { connection_update };
+export { connection_update };

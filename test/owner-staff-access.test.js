@@ -1,49 +1,30 @@
-'use strict';
+import { describe, it, mock } from 'node:test';
+import assert from 'node:assert/strict';
+import { cmd, registerCommand } from '../lib/commands.js';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const Module = require('node:module');
-const path = require('node:path');
-
-const root = path.resolve(__dirname, '..');
-const { cmd } = require('../lib/commands');
-
-// Stubs : les commandes se chargent sans node_modules ni base de données.
+// Stubs : les commandes se chargent sans base de données ni fichiers.
 const waConfRow = { save: async () => {} };
 const WA_CONF = { findOrCreate: async () => [waConfRow] };
 const stubs = {
-  'cmd/status/deps.js': {
-    registerCommand: require('../lib/commands').registerCommand,
-    WA_CONF,
-    config: { PREFIXE: '.' },
-  },
-  'cmd/tools/deps.js': {
+  '../cmd/status/deps.js': { registerCommand, WA_CONF, config: { PREFIXE: '.' } },
+  '../cmd/tools/deps.js': {
     fs: { readFileSync: () => '[]' },
     config: { PREFIXE: '.' },
     pkg: {},
     stylize: (text) => text,
     WA_CONF,
   },
-  'lib/menu-helpers.js': {},
+  '../lib/menu-helpers.js': {
+    groupCommandsByClass: () => ({}),
+    buildStatusHeader: () => '',
+    sendThemedCaption: async () => {},
+  },
 };
-const byPath = new Map(
-  Object.entries(stubs).map(([file, exports]) => [path.join(root, file), exports])
-);
-
-const originalLoad = Module._load;
-Module._load = function load(request, parent, isMain) {
-  if (request.startsWith('.')) {
-    const resolved = Module._resolveFilename(request, parent, isMain);
-    if (byPath.has(resolved)) return byPath.get(resolved);
-  }
-  return originalLoad.call(this, request, parent, isMain);
-};
-try {
-  require('../cmd/status/toggles');
-  require('../cmd/tools/menus/theme');
-} finally {
-  Module._load = originalLoad;
+for (const [file, namedExports] of Object.entries(stubs)) {
+  mock.module(new URL(file, import.meta.url).href, { namedExports });
 }
+await import('../cmd/status/toggles.js');
+await import('../cmd/tools/menus/theme.js');
 
 const DENIED = /réservée|Seuls les utilisateurs|pas le droit|pas l'autorisation/i;
 

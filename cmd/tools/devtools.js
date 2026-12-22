@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { fs, path, spawn, AdmZip } from './deps.js';
+import { requireOwner, ownerReply } from '../../lib/require-owner.js';
 
-const logger = require('../../lib/logger').child('tools/devtools');
-const { registerCommand } = require('./register');
-const { fs, path, spawn, AdmZip } = require('./deps');
-const { requireOwner, ownerReply } = require('../../lib/require-owner');
+const logger = createChild('tools/devtools');
 
 const OWNER_DENIED = "❌ Réservé au propriétaire du bot.";
 

@@ -1,9 +1,11 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import {
+  registerCommand,
+  WA_CONF,
+  config,
+} from './deps.js';
 
-const logger = require('../../lib/logger').child('status/toggles');
-const {
-  registerCommand, WA_CONF, config,
-} = require('./deps');
+const logger = createChild('status/toggles');
 
 registerCommand({
   nom_cmd: "lecture_status",

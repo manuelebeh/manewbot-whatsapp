@@ -1,13 +1,14 @@
-'use strict';
-
-const logger = require('../../../lib/logger').child('tools/menus/theme');
-const { registerCommand, cmd } = require('../register');
-const { fs, config, pkg, stylize, WA_CONF } = require('../deps');
-const {
+import { child as createChild } from '../../../lib/logger.js';
+import { validatePublicHttpUrl } from '../../../lib/url-safety.js';
+import { registerCommand, cmd } from '../register.js';
+import { fs, config, pkg, stylize, WA_CONF } from '../deps.js';
+import {
   groupCommandsByClass,
   buildStatusHeader,
   sendThemedCaption,
-} = require('../../../lib/menu-helpers');
+} from '../../../lib/menu-helpers.js';
+
+const logger = createChild('tools/menus/theme');
 
 registerCommand({
   nom_cmd: "theme",
@@ -65,7 +66,6 @@ registerCommand({
       });
     }
     if (text.startsWith("http://") || text.startsWith("https://")) {
-      const { validatePublicHttpUrl } = require('../../lib/url-safety');
       const text2 = arg.join(" ").split(";").map(tmp5 => tmp5.trim()).filter(tmp6 => tmp6.length > 0);
       const safeUrls = [];
       for (const tmp7 of text2) {

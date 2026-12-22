@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { Sudo } from '../../database/sudo.js';
+import { requireOwner, ownerReply } from '../../lib/require-owner.js';
 
-const logger = require('../../lib/logger').child('owner/sudo');
-const { registerCommand } = require('../../lib/commands');
-const { Sudo } = require('../../database/sudo');
-const { requireOwner, ownerReply } = require('../../lib/require-owner');
+const logger = createChild('owner/sudo');
 
 const OWNER_DENIED = "Vous n'avez pas le droit d'exécuter cette commande.";
 

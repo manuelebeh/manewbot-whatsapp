@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../register.js';
+import { sendStickerFromReply, StickerTypes } from '../sticker-helpers.js';
 
-const logger = require('../../../lib/logger').child('conversion/stickers/crop');
-const { registerCommand } = require('../register');
-const { sendStickerFromReply, StickerTypes } = require('../sticker-helpers');
+const logger = createChild('conversion/stickers/crop');
 
 registerCommand({
   nom_cmd: 'crop',

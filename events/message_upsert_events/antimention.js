@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('antimention');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   Antimention,
-  Antimention_warnings
-} = require("../../database/antimention");
+  Antimention_warnings,
+} from '../../database/antimention.js';
+
+const logger = createChild('antimention');
 async function antimention(sock, chatJid, msg, isGroup, isAdmin, isBotAdmin, senderJid) {
   try {
     const statusMention = msg.message?.groupStatusMentionMessage;
@@ -102,4 +104,4 @@ async function antimention(sock, chatJid, msg, isGroup, isAdmin, isBotAdmin, sen
     logger.error({ err }, "Erreur dans le système Antimention");
   }
 }
-module.exports = { antimention };
+export { antimention };

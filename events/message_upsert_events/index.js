@@ -1,21 +1,19 @@
-'use strict';
+import { autoread_msg, autoreact_msg } from './auto_react_read_msg.js';
+import { rankAndLevelUp } from './rank_levelup.js';
+import { lecture_status } from './lecture_status.js';
+import { like_status } from './like_status.js';
+import { presence } from './presence.js';
+import { dl_status } from './dl_status.js';
+import { antidelete } from './antidelete.js';
+import { antitag } from './antitag.js';
+import { antilink } from './antilink.js';
+import { antibot } from './antibot.js';
+import { getJid } from './cache_jid.js';
+import { mention } from './mention.js';
+import { antimention } from './antimention.js';
+import { antispam } from './antispam.js';
 
-const { autoread_msg, autoreact_msg } = require('./auto_react_read_msg');
-const { rankAndLevelUp } = require('./rank_levelup');
-const { lecture_status } = require('./lecture_status');
-const { like_status } = require('./like_status');
-const { presence } = require('./presence');
-const { dl_status } = require('./dl_status');
-const { antidelete } = require('./antidelete');
-const { antitag } = require('./antitag');
-const { antilink } = require('./antilink');
-const { antibot } = require('./antibot');
-const { getJid } = require('./cache_jid');
-const { mention } = require('./mention');
-const { antimention } = require('./antimention');
-const { antispam } = require('./antispam');
-
-module.exports = {
+export {
   rankAndLevelUp,
   lecture_status,
   like_status,

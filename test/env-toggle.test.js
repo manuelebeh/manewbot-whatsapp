@@ -1,14 +1,12 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   parseEnvToggle,
   formatFeatureState,
   resolveCommandReactEnabled,
   getCommandReactEnvOverride,
-} = require('../lib/env-toggle');
+} from '../lib/env-toggle.js';
 
 describe('env-toggle', () => {
   it('parseEnvToggle recognizes on/off variants', () => {

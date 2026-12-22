@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand, cmd } = require('./register');
-const { fs, path, os, axios, config, translate, prefixe, WA_CONF, TempMail, spawn, AdmZip, pkg, stylize, contextInfo } = require('./deps');
+import { registerCommand, cmd } from './register.js';
+import { fs, path, os, axios, config, translate, prefixe, WA_CONF, TempMail, spawn, AdmZip, pkg, stylize, contextInfo } from './deps.js';
 
 registerCommand({
   nom_cmd: "system_status",

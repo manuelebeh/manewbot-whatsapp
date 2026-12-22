@@ -1,16 +1,14 @@
-'use strict';
+import '../database/init.js';
 
-require('../database/init');
+import { dl_save_media_ms, recup_msg } from './autres_fonctions.js';
 
-const { dl_save_media_ms, recup_msg } = require('./autres_fonctions');
+import { message_upsert } from './message_upsert.js';
+import { group_participants_update } from './group_participants_update.js';
+import { group_update } from './group_update.js';
+import { connection_update } from './connection.js';
+import { call } from './call.js';
 
-const { message_upsert } = require('./message_upsert');
-const { group_participants_update } = require('./group_participants_update');
-const { group_update } = require('./group_update');
-const { connection_update } = require('./connection');
-const { call } = require('./call');
-
-module.exports = {
+export {
   message_upsert,
   group_participants_update,
   group_update,

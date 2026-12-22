@@ -1,15 +1,15 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import axios from 'axios';
+import wiki from 'wikipedia';
+import { Sticker, StickerTypes } from 'wa-sticker-formatter';
+import config from '../../set.js';
+import { translate } from '@vitalets/google-translate-api';
+import FormData from 'form-data';
+import { ytdl } from '../../lib/dl.js';
+import acrcloud from 'acrcloud';
+import fs from 'fs';
 
-const logger = require('../../lib/logger').child('search/deps');
-const axios = require('axios');
-const wiki = require('wikipedia');
-const { Sticker, StickerTypes } = require('wa-sticker-formatter');
-const config = require('../../set');
-const { translate } = require('@vitalets/google-translate-api');
-const FormData = require('form-data');
-const { ytdl } = require('../../lib/dl');
-const acrcloud = require('acrcloud');
-const fs = require('fs');
+const logger = createChild('search/deps');
 
 async function searchImages(query) {
   try {
@@ -53,7 +53,7 @@ const acr =
       })
     : null;
 
-module.exports = {
+export {
   axios,
   wiki,
   Sticker,

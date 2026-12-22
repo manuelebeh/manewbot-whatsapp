@@ -1,9 +1,7 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
 
-const fs = require('fs');
-const path = require('path');
-
-const MOTS_FILE = path.join(__dirname, '../../../lib/mots.json');
+const MOTS_FILE = path.join(import.meta.dirname, '../../../lib/mots.json');
 
 function normalizeWord(word) {
   return word
@@ -65,7 +63,7 @@ function wordsForRound(round, allWords) {
   return allWords.filter((w) => w.length >= 10);
 }
 
-module.exports = {
+export {
   normalizeWord,
   shuffleWord,
   pickWord,

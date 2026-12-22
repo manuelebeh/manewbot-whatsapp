@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { config, buildYoutubeDownloadUrl, serviceNotConfiguredMessage, ytdl, axios, resolveArgsWithLink } from './deps.js';
 
-const logger = require('../../lib/logger').child('download/youtube');
-const { registerCommand } = require('./register');
-const { config, buildYoutubeDownloadUrl, serviceNotConfiguredMessage, ytdl, axios, resolveArgsWithLink } = require('./deps');
+const logger = createChild('download/youtube');
 
 async function fetchYoutubeMedia(repondre, downloadPath) {
   const mediaUrl = buildYoutubeDownloadUrl(config, downloadPath);

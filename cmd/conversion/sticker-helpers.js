@@ -1,6 +1,4 @@
-'use strict';
-
-const { fs, config, Sticker, StickerTypes } = require('./media');
+import { fs, config, Sticker, StickerTypes } from './media.js';
 
 async function sendStickerFromReply(sock, chatJid, ms, sourceMessage2, stickerType) {
   const media = sourceMessage2?.imageMessage || sourceMessage2?.videoMessage;
@@ -24,4 +22,4 @@ async function sendStickerFromReply(sock, chatJid, ms, sourceMessage2, stickerTy
   fs.unlinkSync(outPath);
 }
 
-module.exports = { sendStickerFromReply, StickerTypes };
+export { sendStickerFromReply, StickerTypes };

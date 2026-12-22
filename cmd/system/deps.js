@@ -1,12 +1,10 @@
-'use strict';
-
-const fs = require('fs');
-const path = require('path');
-const simpleGit = require('simple-git');
-const config = require('../../set');
-const { updateEnvFile, writeConfigEnv } = require('../../lib/manage_env');
-const { formatConfigValue } = require('../../lib/config-display');
-const { isAllowedEnvKey } = require('../../lib/env-keys');
+import fs from 'fs';
+import path from 'path';
+import simpleGit from 'simple-git';
+import config from '../../set.js';
+import { updateEnvFile, writeConfigEnv } from '../../lib/manage_env.js';
+import { formatConfigValue } from '../../lib/config-display.js';
+import { isAllowedEnvKey } from '../../lib/env-keys.js';
 
 const git = simpleGit();
 const ENV_FILE = path.join(process.cwd(), '.env');
@@ -29,7 +27,7 @@ function formatDateGMTFr(dateInput) {
   );
 }
 
-module.exports = {
+export {
   config,
   updateEnvFile,
   fs,

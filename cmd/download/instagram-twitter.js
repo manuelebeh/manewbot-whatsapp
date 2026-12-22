@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { igdl, twitterdl, axios, resolveArgsWithLink } from './deps.js';
 
-const logger = require('../../lib/logger').child('download/instagram-twitter');
-const { registerCommand } = require('./register');
-const { igdl, twitterdl, axios, resolveArgsWithLink } = require('./deps');
+const logger = createChild('download/instagram-twitter');
 
 registerCommand({
   nom_cmd: "igdl",

@@ -1,7 +1,9 @@
-const logger = require('../lib/logger').child('call');
-const {
-  WA_CONF2
-} = require("../database/wa_conf");
+import { child as createChild } from '../lib/logger.js';
+import {
+  WA_CONF2,
+} from '../database/wa_conf.js';
+
+const logger = createChild('call');
 async function call(sock, callEvents) {
   try {
     const callEvent = callEvents[0];
@@ -26,4 +28,4 @@ async function call(sock, callEvents) {
     logger.error({ err }, "Erreur lors du traitement de l’appel");
   }
 }
-module.exports = { call };
+export { call };

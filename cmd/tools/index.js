@@ -1,12 +1,10 @@
-'use strict';
-
-require('./test');
-require('./menus');
-require('./viewonce');
-require('./status');
-require('./translate');
-require('./capture');
-require('./system');
-require('./mail');
-require('./devtools');
-require('./info');
+import './test.js';
+import './menus.js';
+import './viewonce.js';
+import './status.js';
+import './translate.js';
+import './capture.js';
+import './system.js';
+import './mail.js';
+import './devtools.js';
+import './info.js';

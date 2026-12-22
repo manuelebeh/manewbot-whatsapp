@@ -1,16 +1,15 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'path';
+import { pathToFileURL } from 'url';
+import { cmd } from '../lib/commands.js';
+import { listCommandBootstrapFiles } from '../lib/plugin.js';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const path = require('path');
-
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(import.meta.dirname, '..');
 const CMD_DIR = path.join(ROOT, 'cmd');
 
 describe('load-commands', () => {
-  it('loads every category index without error', () => {
-    const { cmd } = require('../lib/commands');
-    const { listCommandBootstrapFiles } = require('../lib/plugin');
+  it('loads every category index without error', async () => {
     const before = cmd.length;
     const files = listCommandBootstrapFiles(CMD_DIR);
 
@@ -19,8 +18,7 @@ describe('load-commands', () => {
     const failures = [];
     for (const filePath of files) {
       try {
-        delete require.cache[require.resolve(filePath)];
-        require(filePath);
+        await import(pathToFileURL(filePath).href);
       } catch (err) {
         failures.push(`${path.relative(CMD_DIR, filePath)}: ${err.message}`);
       }

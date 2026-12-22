@@ -1,7 +1,5 @@
-'use strict';
-
-require('./entertainment/imdb');
-require('./entertainment/stickersearch');
-require('./entertainment/meteo');
-require('./entertainment/anime');
-require('./entertainment/lyrics');
+import './entertainment/imdb.js';
+import './entertainment/stickersearch.js';
+import './entertainment/meteo.js';
+import './entertainment/anime.js';
+import './entertainment/lyrics.js';

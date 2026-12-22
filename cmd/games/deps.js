@@ -1,10 +1,8 @@
-'use strict';
-
-const axios = require('axios');
-const { delay } = require('@whiskeysockets/baileys');
-const config = require('../../set');
-const fs = require('fs');
+import axios from 'axios';
+import { delay } from '@whiskeysockets/baileys';
+import config from '../../set.js';
+import fs from 'fs';
 
 const activeGames = {};
 
-module.exports = { axios, delay, config, fs, activeGames };
+export { axios, delay, config, fs, activeGames };

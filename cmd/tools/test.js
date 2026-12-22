@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { config, WA_CONF, stylize } from './deps.js';
+import { sendThemedCaption } from '../../lib/menu-helpers.js';
 
-const logger = require('../../lib/logger').child('tools/test');
-const { registerCommand } = require('./register');
-const { config, WA_CONF, stylize } = require('./deps');
-const { sendThemedCaption } = require('../../lib/menu-helpers');
+const logger = createChild('tools/test');
 
 registerCommand({
   nom_cmd: 'test',

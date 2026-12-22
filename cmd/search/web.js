@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { axios, config, wiki, translate } from './deps.js';
 
-const logger = require('../../lib/logger').child('search/web');
-const { registerCommand } = require('./register');
-const { axios, config, wiki, translate } = require('./deps');
+const logger = createChild('search/web');
 
 registerCommand({
   nom_cmd: "google",

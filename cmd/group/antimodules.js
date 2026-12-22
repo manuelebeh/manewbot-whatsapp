@@ -1,11 +1,9 @@
-'use strict';
-
-const { Antilink } = require('../../database/antilink');
-const { Antitag } = require('../../database/antitag');
-const { Antispam } = require('../../database/antispam');
-const { Antibot } = require('../../database/antibot');
-const { Antimention } = require('../../database/antimention');
-const { registerAntimoduleConfig } = require('../../lib/antimodule-config');
+import { Antilink } from '../../database/antilink.js';
+import { Antitag } from '../../database/antitag.js';
+import { Antispam } from '../../database/antispam.js';
+import { Antibot } from '../../database/antibot.js';
+import { Antimention } from '../../database/antimention.js';
+import { registerAntimoduleConfig } from '../../lib/antimodule-config.js';
 
 [
   { nom_cmd: 'antilink', label: "L'Antilink", Model: Antilink },

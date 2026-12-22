@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import fs from 'fs';
+import { Ranks } from '../../database/rank.js';
+import { registerCommand } from '../../lib/commands.js';
 
-const logger = require('../../lib/logger').child('group/vcf');
-const fs = require('fs');
-const { Ranks } = require('../../database/rank');
-const { registerCommand } = require('../../lib/commands');
+const logger = createChild('group/vcf');
 
 registerCommand({
   nom_cmd: "vcf",

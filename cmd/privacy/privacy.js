@@ -1,8 +1,7 @@
-'use strict';
-
-const {
-  registerCommand, handlePrivacyCommand,
-} = require('./deps');
+import {
+  registerCommand,
+  handlePrivacyCommand,
+} from './deps.js';
 
 registerCommand({
   nom_cmd: "lastseen",

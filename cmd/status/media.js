@@ -1,9 +1,9 @@
-'use strict';
-
-const logger = require('../../lib/logger').child('status/media');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   registerCommand,
-} = require('./deps');
+} from './deps.js';
+
+const logger = createChild('status/media');
 
 registerCommand({
   nom_cmd: "save",

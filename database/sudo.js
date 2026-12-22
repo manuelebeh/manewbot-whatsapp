@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Sudo = sequelize.define("Sudo", {
   id: {
     type: DataTypes.STRING,
@@ -11,6 +11,6 @@ const Sudo = sequelize.define("Sudo", {
   tableName: "sudo",
   timestamps: false
 });
-module.exports = {
-  Sudo: Sudo
+export {
+  Sudo,
 };

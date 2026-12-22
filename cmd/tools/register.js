@@ -1,5 +1,3 @@
-'use strict';
+import { registerCommand, cmd } from '../../lib/commands.js';
 
-const { registerCommand, cmd } = require('../../lib/commands');
-
-module.exports = { registerCommand, cmd };
+export { registerCommand, cmd };

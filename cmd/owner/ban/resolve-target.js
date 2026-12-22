@@ -1,5 +1,3 @@
-'use strict';
-
 async function resolveTarget(ctx, sock, chatJid) {
   const { getJid, auteur_Msg_Repondu, arg } = ctx;
   const raw =
@@ -7,4 +5,4 @@ async function resolveTarget(ctx, sock, chatJid) {
   return getJid(raw, chatJid, sock);
 }
 
-module.exports = { resolveTarget };
+export { resolveTarget };

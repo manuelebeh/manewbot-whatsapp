@@ -1,10 +1,10 @@
-const {
-  WA_CONF2
-} = require("../../database/wa_conf");
-const appConfig = require("../../set");
-const {
-  getBlockedAutoreactGroups
-} = require("../../lib/parse-env-lists");
+import {
+  WA_CONF2,
+} from '../../database/wa_conf.js';
+import appConfig from '../../set.js';
+import {
+  getBlockedAutoreactGroups,
+} from '../../lib/parse-env-lists.js';
 const emojis = ["🎐", "👍", "❤️", "😂", "😮", "😢", "😡", "🎉", "🔥", "🙏", "💯", "✨", "🎈", "🤖", "👀", "🌟", "😎", "🤩", "💥", "🎶", "😄", "😆", "😉", "😊", "😋", "😜", "😝", "😛", "🤑", "🤗", "🤔", "😳", "😱", "😨", "😰", "😥", "😭", "😓", "😪", "😴", "🙄", "🤐", "😷", "🤒", "🤕", "😵", "🤠", "😇", "🤡", "👹", "👺", "💀", "👻", "👽", "🤖", "💩", "😺", "😸", "😹", "😻", "😼", "😽", "🙀", "😿", "😾", "🙌", "👏", "🤝", "👍", "👎", "👊", "✊", "🤛", "🤜", "🤞", "✌️", "🤟", "🤘", "👌", "👈", "👉", "👆", "👇", "☝️", "✋", "🤚", "🖐", "🖖", "👋", "🤙", "💪", "🦵", "🦶", "👂", "👃", "👣", "👁", "👀", "🧠", "🦷", "🦴", "👅", "👄", "💋", "👓", "🕶", "🥽", "🥼", "🦺", "👔"];
 function getRandomEmoji() {
   return emojis[Math.floor(Math.random() * emojis.length)];
@@ -40,7 +40,7 @@ async function autoreact_msg(sock, msg, chatJid) {
     }
   });
 }
-module.exports = {
-  autoread_msg: autoread_msg,
-  autoreact_msg: autoreact_msg
+export {
+  autoread_msg,
+  autoreact_msg,
 };

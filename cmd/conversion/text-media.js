@@ -1,12 +1,12 @@
-'use strict';
-
-const logger = require('../../lib/logger').child('conversion/text-media');
-const { registerCommand } = require('./register');
-const { fs, path, os, axios, FormData, readFileSync, config, Sticker, StickerTypes, spawn, saveSpeechToFile, sharp, Ranks, uploadToCatbox, alea, isSupportedFile, fusionCache, remini, convertWebpToMp4 } = require('./media');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { fs, path, os, axios, FormData, readFileSync, config, Sticker, StickerTypes, spawn, saveSpeechToFile, sharp, Ranks, uploadToCatbox, alea, isSupportedFile, fusionCache, remini, convertWebpToMp4 } from './media.js';
+import {
   getServiceUrls,
-  serviceNotConfiguredMessage
-} = require('../../lib/service-urls');
+  serviceNotConfiguredMessage,
+} from '../../lib/service-urls.js';
+
+const logger = createChild('conversion/text-media');
 
 registerCommand({
   nom_cmd: "tts",
@@ -33,7 +33,7 @@ registerCommand({
     speechText = arg.slice(1).join(" ");
   }
   try {
-    const outputPath = path.join(__dirname, 'output.mp3');
+    const outputPath = path.join(import.meta.dirname, 'output.mp3');
     await saveSpeechToFile(speechText, lang, outputPath);
     const audioBuffer = fs.readFileSync(outputPath);
     await sock.sendMessage(

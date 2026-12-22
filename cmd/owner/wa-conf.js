@@ -1,16 +1,16 @@
-'use strict';
-
-const logger = require('../../lib/logger').child('owner/wa-conf');
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner, ownerReply } = require('../../lib/require-owner');
-const config = require('../../set');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner, ownerReply } from '../../lib/require-owner.js';
+import config from '../../set.js';
+import {
   resolveCommandReactEnabled,
   getCommandReactEnvOverride,
   formatFeatureState,
-} = require('../../lib/env-toggle');
-const { WA_CONF, WA_CONF2 } = require('../../database/wa_conf');
-const { Levelup } = require('../../database/rank');
+} from '../../lib/env-toggle.js';
+import { WA_CONF, WA_CONF2 } from '../../database/wa_conf.js';
+import { Levelup } from '../../database/rank.js';
+
+const logger = createChild('owner/wa-conf');
 
 const OWNER_DENIED = "Vous n'avez pas le droit d'exécuter cette commande.";
 

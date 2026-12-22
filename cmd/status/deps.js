@@ -1,7 +1,5 @@
-'use strict';
+import { registerCommand } from '../../lib/commands.js';
+import { WA_CONF } from '../../database/wa_conf.js';
+import config from '../../set.js';
 
-const { registerCommand } = require('../../lib/commands');
-const { WA_CONF } = require('../../database/wa_conf');
-const config = require('../../set');
-
-module.exports = { registerCommand, WA_CONF, config };
+export { registerCommand, WA_CONF, config };

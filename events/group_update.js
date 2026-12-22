@@ -1,5 +1,7 @@
-const logger = require('../lib/logger').child('group_update');
-const { groupCache, getGroupMetadata } = require('../lib/groupe_cache');
+import { child as createChild } from '../lib/logger.js';
+import { groupCache, getGroupMetadata } from '../lib/groupe_cache.js';
+
+const logger = createChild('group_update');
 
 async function group_update(updates, sock) {
   const list = Array.isArray(updates) ? updates : [updates];
@@ -20,4 +22,4 @@ async function group_update(updates, sock) {
   }
 }
 
-module.exports = { group_update };
+export { group_update };

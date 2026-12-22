@@ -1,15 +1,15 @@
-const fs = require("fs");
-const path = require("path");
-const {
-  downloadContentFromMessage
-} = require("@whiskeysockets/baileys");
-const {
-  decodeJid
-} = require("../lib/jid");
-const { extensionFromMime } = require("../lib/mime-ext");
-const {
-  getJid
-} = require("./message_upsert_events");
+import fs from 'fs';
+import path from 'path';
+import {
+  downloadContentFromMessage,
+} from '@whiskeysockets/baileys';
+import {
+  decodeJid,
+} from '../lib/jid.js';
+import { extensionFromMime } from '../lib/mime-ext.js';
+import {
+  getJid,
+} from './message_upsert_events/index.js';
 async function dl_save_media_ms(content, message) {
   const msg = message.msg || message;
   const mimetype = msg.mimetype || "";
@@ -86,7 +86,7 @@ async function recup_msg({
     }
   });
 }
-module.exports = {
-  dl_save_media_ms: dl_save_media_ms,
-  recup_msg: recup_msg
+export {
+  dl_save_media_ms,
+  recup_msg,
 };

@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('antitag');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   Antitag,
-  Antitag_warnings
-} = require("../../database/antitag");
+  Antitag_warnings,
+} from '../../database/antitag.js';
+
+const logger = createChild('antitag');
 async function antitag(sock, msg, chatJid, contentType, isGroup, isBotAdmin, isAdmin, senderJid) {
   if (msg.message?.[contentType]?.contextInfo?.mentionedJid?.length > 30) {
     try {
@@ -103,4 +105,4 @@ async function antitag(sock, msg, chatJid, contentType, isGroup, isBotAdmin, isA
     }
   }
 }
-module.exports = { antitag };
+export { antitag };

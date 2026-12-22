@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { getGroupMetadata } from '../../lib/groupe_cache.js';
+import { GroupSettings, Events2 } from '../../database/events.js';
 
-const logger = require('../../lib/logger').child('group/welcome-goodbye');
-const { registerCommand } = require('../../lib/commands');
-const { getGroupMetadata } = require('../../lib/groupe_cache');
-const { GroupSettings, Events2 } = require('../../database/events');
+const logger = createChild('group/welcome-goodbye');
 
 function registerWelcomeGoodbye(cmdName) {
   const isWelcome = cmdName === 'welcome';

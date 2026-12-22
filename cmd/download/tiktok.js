@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand } = require('./register');
-const { ttdl, axios, extractLink } = require('./deps');
+import { registerCommand } from './register.js';
+import { ttdl, axios, extractLink } from './deps.js';
 
 registerCommand({
   nom_cmd: "tiktok",

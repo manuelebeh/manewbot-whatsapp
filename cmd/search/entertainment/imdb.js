@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../register.js';
+import { axios, config, translate, Sticker, StickerTypes } from '../deps.js';
+import { validateRemoteMediaUrl } from '../../../lib/url-safety.js';
 
-const logger = require('../../../lib/logger').child('search/entertainment/imdb');
-const { registerCommand } = require('../register');
-const { axios, config, translate, Sticker, StickerTypes } = require('../deps');
-const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
+const logger = createChild('search/entertainment/imdb');
 
 registerCommand({
   nom_cmd: "imdb",

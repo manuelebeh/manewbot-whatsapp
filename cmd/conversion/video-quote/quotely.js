@@ -1,12 +1,12 @@
-'use strict';
-
-const logger = require('../../../lib/logger').child('conversion/video-quote/quotely');
-const { registerCommand } = require('../register');
-const { fs, axios, config, Sticker, StickerTypes, Ranks } = require('../media');
-const {
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../register.js';
+import { fs, axios, config, Sticker, StickerTypes, Ranks } from '../media.js';
+import {
   getServiceUrls,
   serviceNotConfiguredMessage,
-} = require('../../../lib/service-urls');
+} from '../../../lib/service-urls.js';
+
+const logger = createChild('conversion/video-quote/quotely');
 
 registerCommand({
   nom_cmd: "quotely",

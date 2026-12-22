@@ -1,5 +1,3 @@
-'use strict';
-
-require('./presence');
-require('./account');
-require('./privacy');
+import './presence.js';
+import './account.js';
+import './privacy.js';

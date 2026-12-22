@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Mention = sequelize.define("Mention", {
   id: {
     type: DataTypes.INTEGER,
@@ -60,9 +60,9 @@ async function getMention() {
     }
   });
 }
-module.exports = {
+export {
   Mention,
-  setMention: setMention,
-  delMention: delMention,
-  getMention: getMention
+  setMention,
+  delMention,
+  getMention,
 };

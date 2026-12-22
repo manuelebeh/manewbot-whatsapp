@@ -1,9 +1,7 @@
-'use strict';
+import { describe, it, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it, afterEach } = require('node:test');
-const assert = require('node:assert/strict');
-
-const { resolveMessageLogMode, logIncomingMessage } = require('../lib/bot-log');
+import { resolveMessageLogMode, logIncomingMessage } from '../lib/bot-log.js';
 
 describe('bot-log', () => {
   const envBackup = { ...process.env };

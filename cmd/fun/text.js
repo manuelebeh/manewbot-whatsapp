@@ -1,8 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { validateRemoteMediaUrl } from '../../lib/url-safety.js';
+import { registerCommand } from './register.js';
+import { config, fancy, axios } from './deps.js';
 
-const logger = require('../../lib/logger').child('fun/text');
-const { registerCommand } = require('./register');
-const { config, fancy, axios } = require('./deps');
+const logger = createChild('fun/text');
 
 registerCommand({
   nom_cmd: "fliptext",
@@ -112,7 +113,6 @@ registerCommand({
       data: couples
     } = await axios.get(config.GITHUB_KOPEL_JSON_URL);
     const couple = couples[Math.floor(Math.random() * couples.length)];
-    const { validateRemoteMediaUrl } = require('../../lib/url-safety');
     const femaleCheck = validateRemoteMediaUrl(couple.female);
     const maleCheck = validateRemoteMediaUrl(couple.male);
     if (!femaleCheck.ok || !maleCheck.ok) {

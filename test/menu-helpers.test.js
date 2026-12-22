@@ -1,13 +1,11 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   formatUptime,
   groupCommandsByClass,
   buildStatusHeader,
-} = require('../lib/menu-helpers');
+} from '../lib/menu-helpers.js';
 
 describe('menu-helpers', () => {
   it('formatUptime builds human-readable parts', () => {

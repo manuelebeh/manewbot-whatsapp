@@ -1,8 +1,6 @@
-'use strict';
-
-const { describe, it, afterEach } = require('node:test');
-const assert = require('node:assert/strict');
-const { createLogger, resolveLevel, resolveFormat, scrub, captureConsole } = require('../lib/logger');
+import { describe, it, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { createLogger, resolveLevel, resolveFormat, scrub, captureConsole } from '../lib/logger.js';
 
 function capture(options = {}) {
   const out = [];

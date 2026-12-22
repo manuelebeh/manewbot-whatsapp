@@ -1,7 +1,5 @@
-'use strict';
-
-const config = require('../../set');
-const { getGroupMetadata } = require('../../lib/groupe_cache');
+import config from '../../set.js';
+import { getGroupMetadata } from '../../lib/groupe_cache.js';
 
 async function envoyerWelcomeGoodbye(
   groupId,
@@ -93,4 +91,4 @@ async function envoyerWelcomeGoodbye(
   }
 }
 
-module.exports = { envoyerWelcomeGoodbye };
+export { envoyerWelcomeGoodbye };

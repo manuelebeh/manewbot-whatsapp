@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('cache_jid');
-const fs = require('fs');
-const { getGroupMetadata } = require('../../lib/groupe_cache');
-const path = require('path');
-const filePath = path.join(__dirname, "../../lib/cache_jid.json");
+import { child as createChild } from '../../lib/logger.js';
+import fs from 'fs';
+import { getGroupMetadata } from '../../lib/groupe_cache.js';
+import path from 'path';
+
+const logger = createChild('cache_jid');
+const filePath = path.join(import.meta.dirname, "../../lib/cache_jid.json");
 if (!fs.existsSync(filePath)) {
   fs.writeFileSync(filePath, JSON.stringify({}, null, 2));
 }
@@ -16,7 +18,7 @@ function writeCache(cache) {
 /**
  * @param {string | null | undefined} participantId
  * @param {string | null | undefined} groupJid
- * @param {import('../../types/command').BotSocket} sock
+ * @param {import('../../types/command.js').BotSocket} sock
  * @param {number} [retryCount]
  * @returns {Promise<string | null>} `null` si le participant n'est pas résolu
  */
@@ -55,4 +57,4 @@ async function getJid(participantId, groupJid, sock, retryCount = 0) {
     return null;
   }
 }
-module.exports = { getJid };
+export { getJid };

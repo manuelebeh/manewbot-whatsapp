@@ -1,12 +1,12 @@
-'use strict';
-
-const logger = require('../../../lib/logger').child('games/wcg/game');
-const { registerCommand } = require('../register');
-const {
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../register.js';
+import {
   isValidFrenchWord,
   getLetterOptions,
   getRoundTimeMs,
-} = require('./helpers');
+} from './helpers.js';
+
+const logger = createChild('games/wcg/game');
 
 registerCommand({
   nom_cmd: "wcg",

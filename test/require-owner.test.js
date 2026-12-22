@@ -1,9 +1,7 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const { requireOwner, ownerReply, DEFAULT_MSG } = require('../lib/require-owner');
+import { requireOwner, ownerReply, DEFAULT_MSG } from '../lib/require-owner.js';
 
 describe('require-owner', () => {
   it('requireOwner calls onDenied when not owner', () => {

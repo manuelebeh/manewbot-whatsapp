@@ -1,26 +1,24 @@
-'use strict';
-
-const fs = require('fs');
-const path = require('path');
-const express = require('express');
-const pino = require('pino');
-const qrcode = require('qrcode-terminal');
-const {
-  default: makeWASocket,
+import fs from 'fs';
+import path from 'path';
+import express from 'express';
+import pino from 'pino';
+import qrcode from 'qrcode-terminal';
+import {
+  default as makeWASocket,
   makeCacheableSignalKeyStore,
   Browsers,
   delay,
   DisconnectReason,
   fetchLatestBaileysVersion,
   useMultiFileAuthState,
-} = require('@whiskeysockets/baileys');
+} from '@whiskeysockets/baileys';
 
-const { getMessage } = require('./lib/store');
-const { groupCache } = require('./lib/groupe_cache');
-const { localAuthExists, ensureAuthDir } = require('./database/session');
-const config = require('./set');
-const { child, captureConsole } = require('./lib/logger');
-const {
+import { getMessage } from './lib/store.js';
+import { groupCache } from './lib/groupe_cache.js';
+import { localAuthExists, ensureAuthDir } from './database/session.js';
+import config from './set.js';
+import { child, captureConsole } from './lib/logger.js';
+import {
   message_upsert,
   group_participants_update,
   group_update,
@@ -28,8 +26,8 @@ const {
   call,
   dl_save_media_ms,
   recup_msg,
-} = require('./events');
-const { getSecondAllSessions } = require('./database/connect');
+} from './events/index.js';
+import { getSecondAllSessions } from './database/connect.js';
 
 const MAX_SESSIONS = 30;
 const STARTUP_DELAY_MS = Number(process.env.STARTUP_DELAY_MS) || 45000;
@@ -44,7 +42,7 @@ const sessionsSupprimees = new Set();
 const reconnectingSessions = new Set();
 const lastReconnectAt = new Map();
 const sessionGeneration = new Map();
-const INSTANCE_LOCK_FILE = path.join(__dirname, '.bot.pid');
+const INSTANCE_LOCK_FILE = path.join(import.meta.dirname, '.bot.pid');
 
 const RECONNECTABLE_CODES = new Set([
   DisconnectReason.connectionClosed,
@@ -303,7 +301,7 @@ async function stopSession(numero) {
 
   try {
     await sock.logout();
-    const authPath = path.join(__dirname, './auth', numero);
+    const authPath = path.join(import.meta.dirname, './auth', numero);
     if (fs.existsSync(authPath)) {
       await fs.promises.rm(authPath, { recursive: true, force: true });
     }

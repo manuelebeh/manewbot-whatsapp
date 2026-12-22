@@ -1,7 +1,7 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
 
-const logger = require('../../lib/logger').child('group/polls');
-const { registerCommand } = require('../../lib/commands');
+const logger = createChild('group/polls');
 
 registerCommand({
   nom_cmd: "poll",

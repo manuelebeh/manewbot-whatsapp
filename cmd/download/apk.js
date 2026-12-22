@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { apkdl, axios, fs } from './deps.js';
 
-const logger = require('../../lib/logger').child('download/apk');
-const { registerCommand } = require('./register');
-const { apkdl, axios, fs } = require('./deps');
+const logger = createChild('download/apk');
 
 registerCommand({
   nom_cmd: "app",

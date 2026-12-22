@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { WA_CONF } from '../../database/wa_conf.js';
 
-const logger = require('../../lib/logger').child('privacy/deps');
-const { registerCommand } = require('../../lib/commands');
-const { WA_CONF } = require('../../database/wa_conf');
+const logger = createChild('privacy/deps');
 
 const privacyValues = {
   lastseen: [{
@@ -113,7 +113,7 @@ async function handlePrivacyCommand({
   }
 }
 
-module.exports = {
+export {
   registerCommand,
   WA_CONF,
   privacyValues,

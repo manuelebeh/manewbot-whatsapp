@@ -407,7 +407,7 @@ const calculateLevel = exp => {
   }
   return levels[0].level;
 };
-module.exports = {
-  levels: levels,
-  calculateLevel: calculateLevel
+export {
+  levels,
+  calculateLevel,
 };

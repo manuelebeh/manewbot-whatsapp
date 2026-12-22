@@ -1,12 +1,13 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import config from '../../set.js';
+import { getServiceUrls, serviceNotConfiguredMessage } from '../../lib/service-urls.js';
+import fs from 'fs';
+import axios from 'axios';
+import FormData from 'form-data';
+import { validatePublicHttpUrl, validateRemoteMediaUrl } from '../../lib/url-safety.js';
 
-const logger = require('../../lib/logger').child('image_edits/canvacord-registry');
-const { registerCommand } = require('../../lib/commands');
-const config = require('../../set');
-const { getServiceUrls, serviceNotConfiguredMessage } = require('../../lib/service-urls');
-const axios = require('axios');
-const FormData = require('form-data');
-const { validatePublicHttpUrl, validateRemoteMediaUrl } = require('../../lib/url-safety');
+const logger = createChild('image_edits/canvacord-registry');
 
 function genererCommandeCanvacord(effectName) {
   registerCommand({
@@ -59,7 +60,7 @@ function genererCommandeCanvacord(effectName) {
       let response;
       if (isLocalFile) {
         const form = new FormData();
-        form.append("file", require("fs").createReadStream(imageSource));
+        form.append("file", fs.createReadStream(imageSource));
         response = await axios.post(ovl + "/img-effect/" + effectName, form, {
           headers: form.getHeaders(),
           responseType: "arraybuffer"
@@ -80,7 +81,7 @@ function genererCommandeCanvacord(effectName) {
   });
 }
 
-module.exports = {
+export {
   registerCommand,
   config,
   getServiceUrls,

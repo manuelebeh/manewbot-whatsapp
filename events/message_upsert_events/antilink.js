@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('antilink');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   Antilink,
-  Antilink_warnings
-} = require("../../database/antilink");
+  Antilink_warnings,
+} from '../../database/antilink.js';
+
+const logger = createChild('antilink');
 function containsLink(text) {
   const linkRegex = /(https?:\/\/[^\s]+)|(www\.[^\s]+)/i;
   return linkRegex.test(text);
@@ -97,4 +99,4 @@ async function antilink(sock, chatJid, msg, messageText, isGroup, isAdmin, isBot
     logger.error({ err }, "Erreur dans le système Antilink");
   }
 }
-module.exports = { antilink };
+export { antilink };

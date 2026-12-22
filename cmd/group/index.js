@@ -1,12 +1,10 @@
-'use strict';
-
-require('./tagging');
-require('./polls');
-require('./settings');
-require('./profile');
-require('./vcf');
-require('./moderation');
-require('./join-requests');
-require('./antimodules');
-require('./welcome-goodbye');
-require('./event-toggles');
+import './tagging.js';
+import './polls.js';
+import './settings.js';
+import './profile.js';
+import './vcf.js';
+import './moderation.js';
+import './join-requests.js';
+import './antimodules.js';
+import './welcome-goodbye.js';
+import './event-toggles.js';

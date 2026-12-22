@@ -1,19 +1,19 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import fs from 'fs';
+import { readFileSync } from 'fs';
+import path from 'path';
+import os from 'os';
+import axios from 'axios';
+import FormData from 'form-data';
+import { spawn } from 'child_process';
+import { saveSpeechToFile } from '../../lib/google-tts.js';
+import sharp from 'sharp';
+import { Sticker, StickerTypes } from 'wa-sticker-formatter';
+import config from '../../set.js';
+import { Ranks } from '../../database/rank.js';
+import { getServiceUrls } from '../../lib/service-urls.js';
 
-const logger = require('../../lib/logger').child('conversion/media');
-const fs = require('fs');
-const { readFileSync } = require('fs');
-const path = require('path');
-const os = require('os');
-const axios = require('axios');
-const FormData = require('form-data');
-const { spawn } = require('child_process');
-const { saveSpeechToFile } = require('../../lib/google-tts');
-const sharp = require('sharp');
-const { Sticker, StickerTypes } = require('wa-sticker-formatter');
-const config = require('../../set');
-const { Ranks } = require('../../database/rank');
-const { getServiceUrls } = require('../../lib/service-urls');
+const logger = createChild('conversion/media');
 
 const fusionCache = {};
 
@@ -119,7 +119,7 @@ async function convertWebpToMp4({ file, filename, url }) {
   }
 }
 
-module.exports = {
+export {
   fs,
   path,
   os,

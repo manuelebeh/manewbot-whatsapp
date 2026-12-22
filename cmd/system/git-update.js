@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { config, git, formatDateGMTFr } from './deps.js';
 
-const logger = require('../../lib/logger').child('system/git-update');
-const { registerCommand } = require('./register');
-const { config, git, formatDateGMTFr } = require('./deps');
+const logger = createChild('system/git-update');
 
 registerCommand({
   nom_cmd: "checkupdate",

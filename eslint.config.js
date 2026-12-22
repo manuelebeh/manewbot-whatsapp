@@ -1,12 +1,9 @@
-'use strict';
+import globals from 'globals';
 
-const globals = require('globals');
-
-module.exports = [
+export default [
   {
     ignores: [
       'node_modules/**',
-      'packages/**',
       'downloads/**',
       'sessions/**',
       'auth/**',
@@ -17,8 +14,8 @@ module.exports = [
   {
     files: ['**/*.js'],
     languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: 'commonjs',
+      ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: {
         ...globals.node,
       },

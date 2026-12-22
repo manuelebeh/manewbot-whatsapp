@@ -1,10 +1,10 @@
-'use strict';
-
-const logger = require('../../lib/logger').child('privacy/presence');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   registerCommand,
   WA_CONF,
-} = require('./deps');
+} from './deps.js';
+
+const logger = createChild('privacy/presence');
 
 registerCommand({
   nom_cmd: "presence",

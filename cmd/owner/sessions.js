@@ -1,13 +1,13 @@
-'use strict';
-
-const logger = require('../../lib/logger').child('owner/sessions');
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner, ownerReply } = require('../../lib/require-owner');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner, ownerReply } from '../../lib/require-owner.js';
+import {
   saveSecondSession,
   getSecondAllSessions,
   deleteSecondSession,
-} = require('../../database/connect');
+} from '../../database/connect.js';
+
+const logger = createChild('owner/sessions');
 
 registerCommand(
   {

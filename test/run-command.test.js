@@ -1,13 +1,11 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   commandMatchesList,
   shouldAllowCommand,
   runCommand,
-} = require('../lib/run-command');
+} from '../lib/run-command.js';
 
 const baseCmd = { nom_cmd: 'ping', alias: ['pong'], react: '⚡' };
 const groupJid = '120363012345678901@g.us';

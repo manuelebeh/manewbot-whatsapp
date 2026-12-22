@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand } = require('./register');
-const { config, levels, Ranks } = require('./deps');
+import { registerCommand } from './register.js';
+import { config, levels, Ranks } from './deps.js';
 
 registerCommand({
   nom_cmd: "rank",

@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const BotCmd = sequelize.define("BotCmd", {
   nom_cmd: {
     type: DataTypes.STRING,
@@ -51,10 +51,10 @@ async function get_cmd(cmdName, cmdType) {
     }
   });
 }
-module.exports = {
+export {
   BotCmd,
-  set_cmd: set_cmd,
-  del_cmd: del_cmd,
-  list_cmd: list_cmd,
-  get_cmd: get_cmd
+  set_cmd,
+  del_cmd,
+  list_cmd,
+  get_cmd,
 };

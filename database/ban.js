@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Bans = sequelize.define("Bans", {
   id: {
     type: DataTypes.STRING,
@@ -24,7 +24,7 @@ const OnlyAdmins = sequelize.define("OnlyAdmins", {
   tableName: "onlyadmins",
   timestamps: false
 });
-module.exports = {
-  Bans: Bans,
-  OnlyAdmins: OnlyAdmins
+export {
+  Bans,
+  OnlyAdmins,
 };

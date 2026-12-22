@@ -1,11 +1,9 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'fs';
+import path from 'path';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(import.meta.dirname, '..');
 
 const SECRET_PATTERNS = [
   { name: 'telegram_bot_token', regex: /\d{8,}:[A-Za-z0-9_-]{30,}/ },

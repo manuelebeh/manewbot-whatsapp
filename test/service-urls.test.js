@@ -1,12 +1,10 @@
-'use strict';
-
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const {
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import {
   getServiceUrls,
   serviceNotConfiguredMessage,
   buildYoutubeDownloadUrl,
-} = require('../lib/service-urls');
+} from '../lib/service-urls.js';
 
 describe('service-urls', () => {
   it('getServiceUrls trims bases and defaults ezgif', () => {

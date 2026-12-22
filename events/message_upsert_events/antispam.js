@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('antispam');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   Antispam,
-  AntispamWarnings
-} = require("../../database/antispam");
+  AntispamWarnings,
+} from '../../database/antispam.js';
+
+const logger = createChild('antispam');
 const messageStore = {};
 const advancedSurveillance = {};
 async function antispam(sock, chatJid, msg, senderJid, isGroup, isAdmin, isBotAdmin) {
@@ -146,4 +148,4 @@ async function antispam(sock, chatJid, msg, senderJid, isGroup, isAdmin, isBotAd
     logger.error({ err }, "Erreur dans Antispam");
   }
 }
-module.exports = { antispam };
+export { antispam };

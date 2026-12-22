@@ -1,7 +1,7 @@
-'use strict';
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../../../lib/commands.js';
 
-const logger = require('../../../lib/logger').child('group/settings/create');
-const { registerCommand } = require('../../../lib/commands');
+const logger = createChild('group/settings/create');
 
 registerCommand({
   nom_cmd: "gcreate",

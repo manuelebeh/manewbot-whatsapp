@@ -1,13 +1,13 @@
-'use strict';
-
-const logger = require('../../lib/logger').child('owner/stick-cmd');
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner } = require('../../lib/require-owner');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner } from '../../lib/require-owner.js';
+import {
   set_stick_cmd,
   del_stick_cmd,
   get_stick_cmd,
-} = require('../../database/stick_cmd');
+} from '../../database/stick_cmd.js';
+
+const logger = createChild('owner/stick-cmd');
 
 registerCommand(
   {

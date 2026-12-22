@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Warn = sequelize.define("Warn", {
   userId: {
     type: DataTypes.STRING,
@@ -67,11 +67,11 @@ async function setWarn(userId) {
   }
   return warnRow;
 }
-module.exports = {
+export {
   Warn,
   WarnConfig,
-  delWarn: delWarn,
-  setWarn: setWarn,
-  getLimit: getLimit,
-  setLimit: setLimit
+  delWarn,
+  setWarn,
+  getLimit,
+  setLimit,
 };

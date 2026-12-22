@@ -1,10 +1,10 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { config, axios } from './deps.js';
+import { trimBase, serviceNotConfiguredMessage } from '../../lib/service-urls.js';
+import { validatePublicHttpUrl } from '../../lib/url-safety.js';
 
-const logger = require('../../lib/logger').child('tools/capture');
-const { registerCommand } = require('./register');
-const { config, axios } = require('./deps');
-const { trimBase, serviceNotConfiguredMessage } = require('../../lib/service-urls');
-const { validatePublicHttpUrl } = require('../../lib/url-safety');
+const logger = createChild('tools/capture');
 
 registerCommand({
   nom_cmd: "capture",

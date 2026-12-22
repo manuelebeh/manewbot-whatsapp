@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { GroupSettings, Events2 } from '../../database/events.js';
 
-const logger = require('../../lib/logger').child('group/event-toggles');
-const { registerCommand } = require('../../lib/commands');
-const { GroupSettings, Events2 } = require('../../database/events');
+const logger = createChild('group/event-toggles');
 
 const commands = [
   {

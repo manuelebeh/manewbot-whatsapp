@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './deps.js';
+import config from '../../set.js';
 
-const logger = require('../../lib/logger').child('privacy/account');
-const { registerCommand } = require('./deps');
-const config = require('../../set');
+const logger = createChild('privacy/account');
 
 registerCommand({
   nom_cmd: "getprivacy",

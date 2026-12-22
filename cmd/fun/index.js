@@ -1,6 +1,4 @@
-'use strict';
-
-require('./text');
-require('./quotes');
-require('./ranks');
-require('./fake');
+import './text.js';
+import './quotes.js';
+import './ranks.js';
+import './fake.js';

@@ -1,3 +1,1 @@
-'use strict';
-
-require('./register');
+import './register.js';

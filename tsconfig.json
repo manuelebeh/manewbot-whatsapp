@@ -8,10 +8,7 @@
     "module": "nodenext",
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["node"],
-    "paths": {
-      "@whiskeysockets/baileys": ["./node_modules/@whiskeysockets/baileys-esm/lib/index.d.ts"]
-    }
+    "types": ["node"]
   },
   "include": ["types/**/*.d.ts", "lib/**/*.js", "database/**/*.js", "events/**/*.js", "cmd/**/*.js"]
 }

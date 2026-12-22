@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const WA_CONF = sequelize.define("WA_CONF", {
   id: {
     type: DataTypes.STRING,
@@ -60,7 +60,7 @@ const WA_CONF2 = sequelize.define("WA_CONF2", {
   tableName: "wa_conf2",
   timestamps: false
 });
-module.exports = {
-  WA_CONF: WA_CONF,
-  WA_CONF2: WA_CONF2
+export {
+  WA_CONF,
+  WA_CONF2,
 };

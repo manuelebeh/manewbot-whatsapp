@@ -1,9 +1,7 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
 
-const fs = require('fs');
-const path = require('path');
-
-const AUTH_ROOT = path.join(__dirname, '../auth');
+const AUTH_ROOT = path.join(import.meta.dirname, '../auth');
 
 function localAuthExists(folderName) {
   return fs.existsSync(path.join(AUTH_ROOT, folderName, 'creds.json'));
@@ -29,7 +27,7 @@ function listLocalAuthFolders() {
     .map((entry) => entry.name);
 }
 
-module.exports = {
+export {
   AUTH_ROOT,
   localAuthExists,
   ensureAuthDir,

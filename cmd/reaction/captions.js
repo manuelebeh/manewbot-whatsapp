@@ -1,5 +1,3 @@
-'use strict';
-
 function generateCaption(commandName, authorTag, targetTag) {
   const captions = {
     embeter: {
@@ -119,4 +117,4 @@ function generateCaption(commandName, authorTag, targetTag) {
   return entry.withoutTarget;
 }
 
-module.exports = { generateCaption };
+export { generateCaption };

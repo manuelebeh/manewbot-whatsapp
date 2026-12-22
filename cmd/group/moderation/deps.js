@@ -1,10 +1,8 @@
-'use strict';
-
-const { registerCommand } = require('../../../lib/commands');
-const { GroupSettings } = require('../../../database/events');
-const { setWarn, delWarn, getLimit, setLimit } = require('../../../database/warn');
-const { canModerateTarget } = require('../../../lib/parse-env-lists');
-const {
+import { registerCommand } from '../../../lib/commands.js';
+import { GroupSettings } from '../../../database/events.js';
+import { setWarn, delWarn, getLimit, setLimit } from '../../../database/warn.js';
+import { canModerateTarget } from '../../../lib/parse-env-lists.js';
+import {
   groupReply,
   resolveModerationTarget,
   getAdminJids,
@@ -15,9 +13,9 @@ const {
   requireBotAdmin,
   prepareKickall,
   canRunKickall,
-} = require('../../../lib/group-moderation');
+} from '../../../lib/group-moderation.js';
 
-module.exports = {
+export {
   registerCommand,
   GroupSettings,
   setWarn,

@@ -1,6 +1,4 @@
-'use strict';
-
-const { reactionActions, addReactionCommand } = require('./deps');
+import { reactionActions, addReactionCommand } from './deps.js';
 
 for (const [nom_cmd, action] of Object.entries(reactionActions)) {
   addReactionCommand(nom_cmd, action);

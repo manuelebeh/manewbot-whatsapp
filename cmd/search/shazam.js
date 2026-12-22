@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { config, ytdl, fs, acr } from './deps.js';
 
-const logger = require('../../lib/logger').child('search/shazam');
-const { registerCommand } = require('./register');
-const { config, ytdl, fs, acr } = require('./deps');
+const logger = createChild('search/shazam');
 
 registerCommand({
   nom_cmd: "shazam",

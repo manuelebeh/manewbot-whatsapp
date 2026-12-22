@@ -1,14 +1,12 @@
-'use strict';
-
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
-const config = require('../../set');
-const { fbdl, ttdl, igdl, twitterdl, ytdl, apkdl } = require('../../lib/dl');
-const {
+import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
+import config from '../../set.js';
+import { fbdl, ttdl, igdl, twitterdl, ytdl, apkdl } from '../../lib/dl.js';
+import {
   buildYoutubeDownloadUrl,
   serviceNotConfiguredMessage,
-} = require('../../lib/service-urls');
+} from '../../lib/service-urls.js';
 
 function resolveArgsWithLink(arg, msg_Repondu) {
   let commandArgs = arg;
@@ -29,7 +27,7 @@ async function extractLink(arg, msg_Repondu) {
   return commandArgs.join(' ');
 }
 
-module.exports = {
+export {
   config,
   buildYoutubeDownloadUrl,
   serviceNotConfiguredMessage,

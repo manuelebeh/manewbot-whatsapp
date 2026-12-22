@@ -1,12 +1,10 @@
-'use strict';
-
-const { registerCommand } = require('../register');
-const { fs, axios, config, Sticker, StickerTypes, sharp, uploadToCatbox, remini } = require('../media');
-const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
-const {
+import { registerCommand } from '../register.js';
+import { fs, axios, config, Sticker, StickerTypes, sharp, uploadToCatbox, remini } from '../media.js';
+import { validateRemoteMediaUrl } from '../../../lib/url-safety.js';
+import {
   getServiceUrls,
   serviceNotConfiguredMessage,
-} = require('../../../lib/service-urls');
+} from '../../../lib/service-urls.js';
 
 registerCommand({
   nom_cmd: "write",

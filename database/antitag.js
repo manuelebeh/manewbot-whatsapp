@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Antitag = sequelize.define("Antitag", {
   id: {
     type: DataTypes.STRING,
@@ -36,7 +36,7 @@ const Antitag_warnings = sequelize.define("Antitag_warnings", {
   tableName: "antitag_warnings",
   timestamps: false
 });
-module.exports = {
-  Antitag: Antitag,
-  Antitag_warnings: Antitag_warnings
+export {
+  Antitag,
+  Antitag_warnings,
 };

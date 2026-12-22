@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('antibot');
-const {
+import { child as createChild } from '../../lib/logger.js';
+import {
   Antibot,
-  AntibotWarnings
-} = require("../../database/antibot");
+  AntibotWarnings,
+} from '../../database/antibot.js';
+
+const logger = createChild('antibot');
 async function antibot(sock, chatJid, msg, isGroup, isAdmin, isBotAdmin, senderJid) {
   try {
     const isBotMessage = msg.key.id.startsWith("BAES") || msg.key.id.startsWith("BAE5") || msg.key.id.startsWith("EVO") || msg.key.id.startsWith("3EB0");
@@ -104,4 +106,4 @@ async function antibot(sock, chatJid, msg, isGroup, isAdmin, isBotAdmin, senderJ
     logger.error({ err }, "Erreur dans le système Anti-Bot");
   }
 }
-module.exports = { antibot };
+export { antibot };

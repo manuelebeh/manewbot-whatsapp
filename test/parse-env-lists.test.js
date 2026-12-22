@@ -1,9 +1,7 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   parseCommaList,
   entriesToJids,
   getOwnerJid,
@@ -13,7 +11,7 @@ const {
   isRestrictedGroup,
   canUseRestrictedGroup,
   shouldRunHandlersInRestrictedGroup,
-} = require('../lib/parse-env-lists');
+} from '../lib/parse-env-lists.js';
 
 describe('parse-env-lists', () => {
   it('parseCommaList trims and drops empty entries', () => {

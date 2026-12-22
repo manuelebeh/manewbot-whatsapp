@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Antilink = sequelize.define("Antilink", {
   id: {
     type: DataTypes.STRING,
@@ -36,7 +36,7 @@ const Antilink_warnings = sequelize.define("Antilink_warnings", {
   tableName: "antilink_warnings",
   timestamps: false
 });
-module.exports = {
-  Antilink: Antilink,
-  Antilink_warnings: Antilink_warnings
+export {
+  Antilink,
+  Antilink_warnings,
 };

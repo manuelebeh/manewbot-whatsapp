@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand } = require('../register');
-const { fs, config, Sticker, StickerTypes, alea } = require('../media');
+import { registerCommand } from '../register.js';
+import { fs, config, Sticker, StickerTypes, alea } from '../media.js';
 
 registerCommand({
   nom_cmd: "take",

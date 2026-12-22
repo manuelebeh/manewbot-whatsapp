@@ -1,6 +1,4 @@
-'use strict';
-
-const { registerCommand } = require('../../../lib/commands');
+import { registerCommand } from '../../../lib/commands.js';
 
 registerCommand({
   nom_cmd: "gname",

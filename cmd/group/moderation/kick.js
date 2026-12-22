@@ -1,9 +1,24 @@
-'use strict';
+import { child as createChild } from '../../../lib/logger.js';
+import {
+  registerCommand,
+  groupReply,
+  resolveModerationTarget,
+  getAdminJids,
+  filterKickableMembers,
+  moderationDeniedText,
+  requireGroup,
+  requireGroupAdmin,
+  requireBotAdmin,
+  prepareKickall,
+  canRunKickall,
+  setWarn,
+  delWarn,
+  getLimit,
+  setLimit,
+  canModerateTarget,
+} from './deps.js';
 
-const logger = require('../../../lib/logger').child('group/moderation/kick');
-const {
-  registerCommand, groupReply, resolveModerationTarget, getAdminJids, filterKickableMembers, moderationDeniedText, requireGroup, requireGroupAdmin, requireBotAdmin, prepareKickall, canRunKickall, setWarn, delWarn, getLimit, setLimit, canModerateTarget,
-} = require('./deps');
+const logger = createChild('group/moderation/kick');
 
 registerCommand(
   {

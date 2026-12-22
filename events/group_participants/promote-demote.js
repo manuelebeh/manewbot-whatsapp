@@ -1,9 +1,7 @@
-'use strict';
-
-const config = require('../../set');
-const { getJid } = require('../message_upsert_events');
-const { getSudoOnlyJids } = require('../../lib/parse-env-lists');
-const { decodeJid } = require('../../lib/jid');
+import config from '../../set.js';
+import { getJid } from '../message_upsert_events/index.js';
+import { getSudoOnlyJids } from '../../lib/parse-env-lists.js';
+import { decodeJid } from '../../lib/jid.js';
 
 const parseID = decodeJid;
 
@@ -115,4 +113,4 @@ async function handlePromoteDemote({
   }
 }
 
-module.exports = { handlePromoteDemote };
+export { handlePromoteDemote };

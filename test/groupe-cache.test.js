@@ -1,14 +1,12 @@
-'use strict';
+import { describe, it, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it, beforeEach } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   groupCache,
   getGroupMetadata,
   isRateLimitError,
   isGroupNotFoundError,
-} = require('../lib/groupe_cache');
+} from '../lib/groupe_cache.js';
 
 describe('groupe_cache', () => {
   beforeEach(() => {

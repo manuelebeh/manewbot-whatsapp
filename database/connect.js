@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../lib/logger.js';
+import { DataTypes } from 'sequelize';
+import sequelize from './sequelize.js';
+import { localAuthExists } from './session.js';
 
-const logger = require('../lib/logger').child('connect');
-const { DataTypes } = require('sequelize');
-const sequelize = require('./sequelize');
-const { localAuthExists } = require('./session');
+const logger = createChild('connect');
 
 const Connect = sequelize.define(
   'Connect',
@@ -61,7 +61,7 @@ async function deleteSecondSession(numero) {
   return await Connect.destroy({ where: { numero } });
 }
 
-module.exports = {
+export {
   Connect,
   saveSecondSession,
   getSecondSession,

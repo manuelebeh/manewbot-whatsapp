@@ -1,7 +1,5 @@
-'use strict';
-
-require('./youtube');
-require('./facebook');
-require('./tiktok');
-require('./instagram-twitter');
-require('./apk');
+import './youtube.js';
+import './facebook.js';
+import './tiktok.js';
+import './instagram-twitter.js';
+import './apk.js';

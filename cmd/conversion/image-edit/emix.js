@@ -1,13 +1,13 @@
-'use strict';
-
-const logger = require('../../../lib/logger').child('conversion/image-edit/emix');
-const { registerCommand } = require('../register');
-const { fs, axios, config, Sticker, StickerTypes, sharp, uploadToCatbox, remini } = require('../media');
-const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
-const {
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand } from '../register.js';
+import { fs, axios, config, Sticker, StickerTypes, sharp, uploadToCatbox, remini } from '../media.js';
+import { validateRemoteMediaUrl } from '../../../lib/url-safety.js';
+import {
   getServiceUrls,
   serviceNotConfiguredMessage,
-} = require('../../../lib/service-urls');
+} from '../../../lib/service-urls.js';
+
+const logger = createChild('conversion/image-edit/emix');
 
 registerCommand({
   nom_cmd: "emix",

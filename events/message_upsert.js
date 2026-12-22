@@ -1,6 +1,6 @@
 // @ts-check
-const logger = require('../lib/logger').child('message_upsert');
-const {
+import { child as createChild } from '../lib/logger.js';
+import {
   rankAndLevelUp,
   lecture_status,
   like_status,
@@ -15,22 +15,24 @@ const {
   antimention,
   antispam,
   autoreact_msg,
-} = require('./message_upsert_events');
-const { OnlyAdmins } = require('../database/ban');
-const { getMessage, addMessage } = require('../lib/store');
-const evt = require('../lib/commands');
-const config = require('../set');
-const { shouldRunHandlersInRestrictedGroup } = require('../lib/parse-env-lists');
-const { resolveCommandReactEnabled } = require('../lib/env-toggle');
-const { runCommand: executeCommand } = require('../lib/run-command');
-const { get_stick_cmd } = require('../database/stick_cmd');
-const { list_cmd } = require('../database/public_private_cmd');
-const { isBanned } = require('../lib/message-upsert/helpers');
-const { buildMessageUpsertContext } = require('../lib/message-upsert/build-context');
+} from './message_upsert_events/index.js';
+import { OnlyAdmins } from '../database/ban.js';
+import { getMessage, addMessage } from '../lib/store.js';
+import * as evt from '../lib/commands.js';
+import config from '../set.js';
+import { shouldRunHandlersInRestrictedGroup } from '../lib/parse-env-lists.js';
+import { resolveCommandReactEnabled } from '../lib/env-toggle.js';
+import { runCommand as executeCommand } from '../lib/run-command.js';
+import { get_stick_cmd } from '../database/stick_cmd.js';
+import { list_cmd } from '../database/public_private_cmd.js';
+import { isBanned } from '../lib/message-upsert/helpers.js';
+import { buildMessageUpsertContext } from '../lib/message-upsert/build-context.js';
+
+const logger = createChild('message_upsert');
 
 /**
  * @param {{ type: string, messages: import('@whiskeysockets/baileys').WAMessage[] }} upsert
- * @param {import('../types/command').BotSocket} sock
+ * @param {import('../types/command.js').BotSocket} sock
  */
 async function message_upsert(upsert, sock) {
   try {
@@ -58,7 +60,7 @@ async function message_upsert(upsert, sock) {
     } = ctx;
 
     const runCommand = (
-      /** @type {import('../types/command').Command} */ cmd,
+      /** @type {import('../types/command.js').Command} */ cmd,
       skipReact = false
     ) =>
       executeCommand({
@@ -135,4 +137,4 @@ async function message_upsert(upsert, sock) {
   }
 }
 
-module.exports = { message_upsert };
+export { message_upsert };

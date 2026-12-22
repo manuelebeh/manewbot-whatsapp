@@ -1,9 +1,7 @@
-'use strict';
-
-require('./ban/block');
-require('./ban/deblock');
-require('./ban/ban');
-require('./ban/deban');
-require('./ban/bangroup');
-require('./ban/debangroup');
-require('./ban/onlyadmins');
+import './ban/block.js';
+import './ban/deblock.js';
+import './ban/ban.js';
+import './ban/deban.js';
+import './ban/bangroup.js';
+import './ban/debangroup.js';
+import './ban/onlyadmins.js';

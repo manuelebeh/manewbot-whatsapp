@@ -1,14 +1,12 @@
-'use strict';
+import { describe, it, beforeEach, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it, beforeEach, afterEach } = require('node:test');
-const assert = require('node:assert/strict');
-
-const {
+import {
   isLinkedSpec,
   listMissingRuntimeDeps,
   shouldAutoInstall,
   toNpmPackageArgs,
-} = require('../lib/install-missing-deps');
+} from '../lib/install-missing-deps.js';
 
 describe('install-missing-deps', () => {
   const envBackup = { ...process.env };

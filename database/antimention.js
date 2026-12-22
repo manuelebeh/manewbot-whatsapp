@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Antimention = sequelize.define("Antimention", {
   id: {
     type: DataTypes.STRING,
@@ -36,7 +36,7 @@ const Antimention_warnings = sequelize.define("Antimention_warnings", {
   tableName: "antimention_warnings",
   timestamps: false
 });
-module.exports = {
-  Antimention: Antimention,
-  Antimention_warnings: Antimention_warnings
+export {
+  Antimention,
+  Antimention_warnings,
 };

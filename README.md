@@ -330,7 +330,6 @@ Each category is a folder under `cmd/<category>/` with a barrel `index.js`, load
 | `lib/dl/` | Social media download scrapers |
 | `lib/message-upsert/` | Message / view-once context |
 | `lib/run-command.js` | ACL (public/private mode, bans, onlyadmins) |
-| `packages/baileys-cjs/` | Baileys (local CJS dependency) |
 | `events/group_participants/` | Welcome/goodbye, promote/demote |
 
 Each command file imports only what it needs (`register` + `deps`, or named modules like `textpro.js`, `audio-fx.js`, …). `lib/style.js` re-exports `style-apply.js` and `style-maps.js`.
@@ -419,7 +418,7 @@ Deleting a key from current files does not erase it from old commits.
 - `fetch_sc`: owner only, and only validated public URLs (blocks private-network SSRF).
 - `update`: `git stash` then `pull --ff-only` (no `reset --hard`).
 
-After editing `.env`, restart the process (`node bot.js`, systemd, or PM2). A WhatsApp reconnect reloads commands but not `dotenv`.
+After editing `.env`, restart the process (`node bot.js`, systemd, or PM2). The code is ES modules: commands are loaded once, so changes in `cmd/` or `.env` need a restart.
 
 ```bash
 npm run check:secrets && npm run check:syntax && npm test && npm run lint   # before deploy

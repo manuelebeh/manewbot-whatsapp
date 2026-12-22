@@ -1,17 +1,15 @@
-'use strict';
-
-const config = require('../../set');
-const { translate } = require('@vitalets/google-translate-api');
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
-const { WA_CONF } = require('../../database/wa_conf');
-const { TempMail } = require('tempmail.lol');
-const { spawn } = require('child_process');
-const AdmZip = require('adm-zip');
-const os = require('os');
-const pkg = require('../../package');
-const { buildForwardContextInfo } = require('../../lib/forward-context');
+import config from '../../set.js';
+import { translate } from '@vitalets/google-translate-api';
+import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
+import { WA_CONF } from '../../database/wa_conf.js';
+import { TempMail } from 'tempmail.lol';
+import { spawn } from 'child_process';
+import AdmZip from 'adm-zip';
+import os from 'os';
+import pkg from '../../package.json' with { type: 'json' };
+import { buildForwardContextInfo } from '../../lib/forward-context.js';
 
 const prefixe = config.PREFIXE;
 const contextInfo = buildForwardContextInfo();
@@ -29,7 +27,7 @@ function stylize(text) {
     .join('');
 }
 
-module.exports = {
+export {
   config,
   translate,
   prefixe,

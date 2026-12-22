@@ -1,7 +1,7 @@
-'use strict';
+import { child as createChild } from '../../../lib/logger.js';
+import { wiktionaryFrWordUrl } from '../../../lib/api-bases.js';
 
-const logger = require('../../../lib/logger').child('games/wcg/helpers');
-const { wiktionaryFrWordUrl } = require('../../../lib/api-bases');
+const logger = createChild('games/wcg/helpers');
 
 function normalizeWord(word) {
   return word
@@ -61,7 +61,7 @@ function getRoundTimeMs(round) {
   return 30000;
 }
 
-module.exports = {
+export {
   normalizeWord,
   isValidFrenchWord,
   getLetterOptions,

@@ -1,6 +1,4 @@
-'use strict';
-
-require('./img');
-require('./web');
-require('./entertainment');
-require('./shazam');
+import './img.js';
+import './web.js';
+import './entertainment.js';
+import './shazam.js';

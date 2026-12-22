@@ -1,7 +1,9 @@
-const logger = require('../../lib/logger').child('like_status');
-const {
-  WA_CONF
-} = require("../../database/wa_conf");
+import { child as createChild } from '../../lib/logger.js';
+import {
+  WA_CONF,
+} from '../../database/wa_conf.js';
+
+const logger = createChild('like_status');
 async function like_status(sock, msg, chatJid, botJid, senderJid) {
   try {
     const config = await WA_CONF.findOne({
@@ -29,4 +31,4 @@ async function like_status(sock, msg, chatJid, botJid, senderJid) {
     logger.error({ err }, "Erreur dans like_status");
   }
 }
-module.exports = { like_status };
+export { like_status };

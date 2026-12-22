@@ -1,4 +1,2 @@
-'use strict';
-
-require('./env-vars');
-require('./git-update');
+import './env-vars.js';
+import './git-update.js';

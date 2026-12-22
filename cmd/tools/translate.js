@@ -1,8 +1,8 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from './register.js';
+import { translate, prefixe } from './deps.js';
 
-const logger = require('../../lib/logger').child('tools/translate');
-const { registerCommand } = require('./register');
-const { translate, prefixe } = require('./deps');
+const logger = createChild('tools/translate');
 
 registerCommand({
   nom_cmd: "translate",

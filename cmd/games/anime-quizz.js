@@ -1,7 +1,5 @@
-'use strict';
-
-const { registerCommand } = require('./register');
-const { delay, fs } = require('./deps');
+import { registerCommand } from './register.js';
+import { delay, fs } from './deps.js';
 
 registerCommand({
   nom_cmd: "anime-quizz",

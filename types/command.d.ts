@@ -1,7 +1,7 @@
 /** Types partagés entre le routeur de messages, les droits d'accès et les commandes. */
 import type { GroupMetadata, GroupParticipant, WAMessage, WASocket, proto } from '@whiskeysockets/baileys';
 
-export type Config = typeof import('../set');
+export type Config = typeof import('../set.js').default;
 
 /** Socket Baileys, avec les helpers ajoutés dans bot.js. */
 export type BotSocket = WASocket & {
@@ -45,7 +45,7 @@ export interface CommandContext {
   ms: WAMessage;
   ms_org: string;
   texte: string;
-  getJid: typeof import('../events/message_upsert_events/cache_jid').getJid;
+  getJid: typeof import('../events/message_upsert_events/cache_jid.js').getJid;
   quote: proto.IContextInfo | null | undefined;
 }
 

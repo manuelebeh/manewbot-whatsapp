@@ -1,24 +1,24 @@
-'use strict';
+import { child as createChild } from '../lib/logger.js';
+import { DataTypes } from 'sequelize';
+import sequelize from './sequelize.js';
 
-const logger = require('../lib/logger').child('init');
-const { DataTypes } = require('sequelize');
-const sequelize = require('./sequelize');
+import { Bans, OnlyAdmins } from './ban.js';
+import { Antilink, Antilink_warnings } from './antilink.js';
+import { Antitag, Antitag_warnings } from './antitag.js';
+import { Antispam, AntispamWarnings } from './antispam.js';
+import { Antibot, AntibotWarnings } from './antibot.js';
+import { Antimention, Antimention_warnings } from './antimention.js';
+import { GroupSettings, Events2 } from './events.js';
+import { Warn, WarnConfig } from './warn.js';
+import { Ranks, Levelup } from './rank.js';
+import { Sudo } from './sudo.js';
+import { Connect } from './connect.js';
+import { BotCmd } from './public_private_cmd.js';
+import { StickCmds } from './stick_cmd.js';
+import { WA_CONF, WA_CONF2 } from './wa_conf.js';
+import { Mention } from './mention.js';
 
-const { Bans, OnlyAdmins } = require('./ban');
-const { Antilink, Antilink_warnings } = require('./antilink');
-const { Antitag, Antitag_warnings } = require('./antitag');
-const { Antispam, AntispamWarnings } = require('./antispam');
-const { Antibot, AntibotWarnings } = require('./antibot');
-const { Antimention, Antimention_warnings } = require('./antimention');
-const { GroupSettings, Events2 } = require('./events');
-const { Warn, WarnConfig } = require('./warn');
-const { Ranks, Levelup } = require('./rank');
-const { Sudo } = require('./sudo');
-const { Connect } = require('./connect');
-const { BotCmd } = require('./public_private_cmd');
-const { StickCmds } = require('./stick_cmd');
-const { WA_CONF, WA_CONF2 } = require('./wa_conf');
-const { Mention } = require('./mention');
+const logger = createChild('init');
 
 const MODELS = [
   Bans,
@@ -75,4 +75,4 @@ const ready = initDatabase().catch((err) => {
   logger.error({ err: err }, 'Erreur initialisation base de données');
 });
 
-module.exports = { initDatabase, ready };
+export { initDatabase, ready };

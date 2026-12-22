@@ -1,8 +1,21 @@
-'use strict';
-
-const {
-  registerCommand, groupReply, resolveModerationTarget, getAdminJids, filterKickableMembers, moderationDeniedText, requireGroup, requireGroupAdmin, requireBotAdmin, prepareKickall, canRunKickall, setWarn, delWarn, getLimit, setLimit, canModerateTarget,
-} = require('./deps');
+import {
+  registerCommand,
+  groupReply,
+  resolveModerationTarget,
+  getAdminJids,
+  filterKickableMembers,
+  moderationDeniedText,
+  requireGroup,
+  requireGroupAdmin,
+  requireBotAdmin,
+  prepareKickall,
+  canRunKickall,
+  setWarn,
+  delWarn,
+  getLimit,
+  setLimit,
+  canModerateTarget,
+} from './deps.js';
 
 registerCommand(
   {

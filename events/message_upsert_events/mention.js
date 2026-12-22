@@ -1,8 +1,10 @@
-const logger = require('../../lib/logger').child('mention');
-const {
-  getMention
-} = require("../../database/mention");
-const { getJid } = require("./cache_jid");
+import { child as createChild } from '../../lib/logger.js';
+import {
+  getMention,
+} from '../../database/mention.js';
+import { getJid } from './cache_jid.js';
+
+const logger = createChild('mention');
 async function mention(sock, chatJid, msg, contentType, isGroup, botJid, repondre, resolvedMentions) {
   try {
     if (resolvedMentions && resolvedMentions.includes(botJid)) {
@@ -70,4 +72,4 @@ async function mention(sock, chatJid, msg, contentType, isGroup, botJid, repondr
     logger.error({ err }, "Erreur dans mention");
   }
 }
-module.exports = { mention };
+export { mention };

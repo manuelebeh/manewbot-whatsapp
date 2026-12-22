@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const StickCmds = sequelize.define("StickCmds", {
   no_cmd: {
     type: DataTypes.STRING,
@@ -46,9 +46,9 @@ async function get_stick_cmd() {
     stick_hash: stick_hash
   }));
 }
-module.exports = {
+export {
   StickCmds,
-  set_stick_cmd: set_stick_cmd,
-  del_stick_cmd: del_stick_cmd,
-  get_stick_cmd: get_stick_cmd
+  set_stick_cmd,
+  del_stick_cmd,
+  get_stick_cmd,
 };

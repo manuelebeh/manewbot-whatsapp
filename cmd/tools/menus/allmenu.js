@@ -1,13 +1,13 @@
-'use strict';
-
-const logger = require('../../../lib/logger').child('tools/menus/allmenu');
-const { registerCommand, cmd } = require('../register');
-const { fs, config, pkg, stylize, WA_CONF } = require('../deps');
-const {
+import { child as createChild } from '../../../lib/logger.js';
+import { registerCommand, cmd } from '../register.js';
+import { fs, config, pkg, stylize, WA_CONF } from '../deps.js';
+import {
   groupCommandsByClass,
   buildStatusHeader,
   sendThemedCaption,
-} = require('../../../lib/menu-helpers');
+} from '../../../lib/menu-helpers.js';
+
+const logger = createChild('tools/menus/allmenu');
 
 registerCommand({
   nom_cmd: "allmenu",

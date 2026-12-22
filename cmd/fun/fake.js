@@ -1,6 +1,4 @@
-'use strict';
-
-const { registerCommand } = require('./register');
+import { registerCommand } from './register.js';
 
 registerCommand({
   nom_cmd: "fake",

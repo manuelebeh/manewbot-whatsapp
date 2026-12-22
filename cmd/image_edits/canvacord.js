@@ -1,6 +1,4 @@
-'use strict';
-
-const { genererCommandeCanvacord } = require('./canvacord-registry');
+import { genererCommandeCanvacord } from './canvacord-registry.js';
 
 const effetsCanvacord = [
   "shit",

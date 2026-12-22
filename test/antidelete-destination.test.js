@@ -1,28 +1,17 @@
-'use strict';
-
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const Module = require('node:module');
+import { describe, it, mock } from 'node:test';
+import assert from 'node:assert/strict';
 
 let mode = 'all-pv';
 
-// Stubs : pas de node_modules ni de base de données.
-const originalLoad = Module._load;
-Module._load = function load(request, parent, isMain) {
-  if (request === '../../database/wa_conf') {
-    return { WA_CONF: { findOne: async () => ({ antidelete: mode }) } };
-  }
-  if (request === '../../lib/groupe_cache') {
-    return { getGroupMetadata: async () => ({ subject: 'Groupe test' }) };
-  }
-  return originalLoad.call(this, request, parent, isMain);
-};
-let antidelete;
-try {
-  ({ antidelete } = require('../events/message_upsert_events/antidelete'));
-} finally {
-  Module._load = originalLoad;
-}
+// Stubs : la configuration et les métadonnées de groupe sont simulées.
+const moduleUrl = (file) => new URL(file, import.meta.url).href;
+mock.module(moduleUrl('../database/wa_conf.js'), {
+  namedExports: { WA_CONF: { findOne: async () => ({ antidelete: mode }) } },
+});
+mock.module(moduleUrl('../lib/groupe_cache.js'), {
+  namedExports: { getGroupMetadata: async () => ({ subject: 'Groupe test' }) },
+});
+const { antidelete } = await import('../events/message_upsert_events/antidelete.js');
 
 const BOT = '999@s.whatsapp.net';
 const CHAT = '222@s.whatsapp.net';

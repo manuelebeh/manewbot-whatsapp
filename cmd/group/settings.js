@@ -1,7 +1,5 @@
-'use strict';
-
-require('./settings/create');
-require('./settings/meta');
-require('./settings/access');
-require('./settings/invite');
-require('./settings/ginfo');
+import './settings/create.js';
+import './settings/meta.js';
+import './settings/access.js';
+import './settings/invite.js';
+import './settings/ginfo.js';

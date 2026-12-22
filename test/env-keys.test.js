@@ -1,13 +1,11 @@
-'use strict';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-
-const { ALLOWED_ENV_KEYS, isAllowedEnvKey } = require('../lib/env-keys');
-const { updateEnvFile } = require('../lib/manage_env');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
+import { ALLOWED_ENV_KEYS, isAllowedEnvKey } from '../lib/env-keys.js';
+import { updateEnvFile } from '../lib/manage_env.js';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 
 describe('env-keys', () => {
   it('ALLOWED_ENV_KEYS is frozen and non-empty', () => {

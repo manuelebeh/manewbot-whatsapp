@@ -1,6 +1,4 @@
-'use strict';
-
-require('./tictactoe');
-require('./anime-quizz');
-require('./dmots/game');
-require('./wcg/game');
+import './tictactoe.js';
+import './anime-quizz.js';
+import './dmots/game.js';
+import './wcg/game.js';

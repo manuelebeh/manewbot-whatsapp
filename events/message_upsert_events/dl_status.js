@@ -1,7 +1,9 @@
-const logger = require('../../lib/logger').child('dl_status');
-const {
-  WA_CONF
-} = require("../../database/wa_conf");
+import { child as createChild } from '../../lib/logger.js';
+import {
+  WA_CONF,
+} from '../../database/wa_conf.js';
+
+const logger = createChild('dl_status');
 async function dl_status(sock, chatJid, msg, botJid) {
   const config = await WA_CONF.findOne({
     where: {
@@ -44,4 +46,4 @@ async function dl_status(sock, chatJid, msg, botJid) {
     }
   }
 }
-module.exports = { dl_status };
+export { dl_status };

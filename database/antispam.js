@@ -1,7 +1,7 @@
-const {
-  DataTypes
-} = require("sequelize");
-const sequelize = require("./sequelize");
+import {
+  DataTypes,
+} from 'sequelize';
+import sequelize from './sequelize.js';
 const Antispam = sequelize.define("Antispam", {
   id: {
     type: DataTypes.STRING,
@@ -36,7 +36,7 @@ const AntispamWarnings = sequelize.define("AntispamWarnings", {
   tableName: "antispam_warnings",
   timestamps: false
 });
-module.exports = {
-  Antispam: Antispam,
-  AntispamWarnings: AntispamWarnings
+export {
+  Antispam,
+  AntispamWarnings,
 };

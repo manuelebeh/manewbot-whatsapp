@@ -1,9 +1,9 @@
-'use strict';
+import { child as createChild } from '../../lib/logger.js';
+import { registerCommand } from '../../lib/commands.js';
+import { requireOwner } from '../../lib/require-owner.js';
+import { setMention, delMention, getMention } from '../../database/mention.js';
 
-const logger = require('../../lib/logger').child('owner/mention');
-const { registerCommand } = require('../../lib/commands');
-const { requireOwner } = require('../../lib/require-owner');
-const { setMention, delMention, getMention } = require('../../database/mention');
+const logger = createChild('owner/mention');
 
 const SUDO_ONLY = '❌ Seuls les utilisateurs sudo peuvent utiliser cette commande.';
 
