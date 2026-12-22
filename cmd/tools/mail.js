@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('tools/mail');
 const { registerCommand, cmd } = require('./register');
 const { fs, path, os, axios, config, translate, prefixe, WA_CONF, TempMail, spawn, AdmZip, pkg, stylize, contextInfo } = require('./deps');
 
@@ -22,7 +23,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     return sock.sendMessage(chatJid, {
       text: "Une erreur s'est produite lors de la création de l'email temporaire."
     }, {
@@ -69,7 +70,7 @@ registerCommand({
       });
     }
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     return sock.sendMessage(chatJid, {
       text: "Une erreur est survenue lors de la récupération des messages de l'email temporaire."
     }, {

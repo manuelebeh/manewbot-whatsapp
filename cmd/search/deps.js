@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('search/deps');
 const axios = require('axios');
 const wiki = require('wikipedia');
 const { Sticker, StickerTypes } = require('wa-sticker-formatter');
@@ -38,7 +39,7 @@ async function searchImages(query) {
     });
     return imageResponse.data.results || [];
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     return [];
   }
 }

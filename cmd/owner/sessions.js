@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/sessions');
 const { registerCommand } = require('../../lib/commands');
 const { requireOwner, ownerReply } = require('../../lib/require-owner');
 const {
@@ -25,9 +26,7 @@ registerCommand(
       }
 
       const sessionId = arg[0].trim();
-      console.log(
-        `🌀 Tentative de connexion par ${auteur_Message} pour session_id: ${sessionId}`
-      );
+      logger.info(`🌀 Tentative de connexion par ${auteur_Message} pour session_id: ${sessionId}`);
 
       const saved = await saveSecondSession(sessionId);
       if (!saved) {

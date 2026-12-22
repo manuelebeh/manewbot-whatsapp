@@ -1,5 +1,7 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('conversion/image-edit/remini');
+
 const { registerCommand } = require('../register');
 const { fs, axios, config, Sticker, StickerTypes, sharp, uploadToCatbox, remini } = require('../media');
 const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
@@ -60,7 +62,9 @@ registerCommand({
           quoted: ms
         });
         return;
-      } catch {}
+      } catch (err) {
+        logger.warn({ err, service: 'remini' }, 'Amélioration d\'image en échec');
+      }
     }
     if (services.vyro) {
       try {
@@ -72,7 +76,9 @@ registerCommand({
           quoted: ms
         });
         return;
-      } catch {}
+      } catch (err) {
+        logger.warn({ err, service: 'vyro' }, 'Amélioration d\'image en échec');
+      }
     }
     await sock.sendMessage(chatJid, {
       text: "Une erreur est survenue pendant le traitement de l'image."

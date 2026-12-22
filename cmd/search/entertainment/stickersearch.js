@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('search/entertainment/stickersearch');
 const { registerCommand } = require('../register');
 const { axios, config, translate, Sticker, StickerTypes } = require('../deps');
 registerCommand({
@@ -59,7 +60,7 @@ registerCommand({
       });
     }
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     bot.sendMessage(jid, {
       text: "Une erreur s'est produite lors de la récupération des stickers."
     }, {

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('group/moderation/roles');
 const {
   registerCommand, groupReply, resolveModerationTarget, getAdminJids, filterKickableMembers, moderationDeniedText, requireGroup, requireGroupAdmin, requireBotAdmin, prepareKickall, canRunKickall, setWarn, delWarn, getLimit, setLimit, canModerateTarget,
 } = require('./deps');
@@ -41,7 +42,7 @@ registerCommand(
         { mentions: [targetJid] }
       );
     } catch (err) {
-      console.error('Erreur :', err);
+      logger.error({ err }, 'Traitement en échec');
       groupReply(sock, chatJid, ms, 'Une erreur est survenue lors de la promotion.');
     }
   }
@@ -88,7 +89,7 @@ registerCommand(
         mentions: [targetJid],
       });
     } catch (err) {
-      console.error('Erreur :', err);
+      logger.error({ err }, 'Traitement en échec');
       groupReply(sock, chatJid, ms, 'Une erreur est survenue lors de la rétrogradation.');
     }
   }

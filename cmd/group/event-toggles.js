@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/event-toggles');
 const { registerCommand } = require('../../lib/commands');
 const { GroupSettings, Events2 } = require('../../database/events');
 
@@ -73,7 +74,7 @@ commands.forEach(({ nom_cmd: cmdName, colonne: columnName, react: reactEmoji, de
 
         return repondre(`🛠️ Utilisation :\n> ${cmdName} on/off – ${description.toLowerCase()}`);
       } catch (err) {
-        console.error(`Erreur lors de la configuration de ${cmdName} :`, err);
+        logger.error({ err }, `Erreur lors de la configuration de ${cmdName}`);
         return repondre("❌ Une erreur s'est produite lors de l'exécution de la commande.");
       }
     }

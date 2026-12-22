@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('conversion/video-quote/quotely');
 const { registerCommand } = require('../register');
 const { fs, axios, config, Sticker, StickerTypes, Ranks } = require('../media');
 const {
@@ -88,7 +89,7 @@ registerCommand({
     });
     fs.unlinkSync(sourceMessage32);
   } catch (err2) {
-    console.error("Erreur Quotely :", err2.message || err2);
+    logger.error({ err: err2 }, "Erreur Quotely");
     return repondre("Une erreur est survenue lors de la génération du sticker.");
   }
 });

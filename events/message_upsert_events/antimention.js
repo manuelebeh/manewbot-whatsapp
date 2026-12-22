@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('antimention');
 const {
   Antimention,
   Antimention_warnings
@@ -98,7 +99,7 @@ async function antimention(sock, chatJid, msg, isGroup, isAdmin, isBotAdmin, sen
       }
     }
   } catch (err) {
-    console.error("Erreur dans le système Antimention :", err);
+    logger.error({ err }, "Erreur dans le système Antimention");
   }
 }
 module.exports = { antimention };

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('tools/menus/menu');
 const { registerCommand, cmd } = require('../register');
 const { fs, config, pkg, stylize, WA_CONF } = require('../deps');
 const {
@@ -68,7 +69,7 @@ registerCommand({
 
     await sendThemedCaption(sock, chatJid, ms, body, stylize, WA_CONF);
   } catch (err) {
-    console.error('Erreur menu:', err);
+    logger.error({ err }, 'Erreur menu');
     await sock.sendMessage(
       chatJid,
       { text: 'Une erreur est survenue lors de la génération du menu.' },

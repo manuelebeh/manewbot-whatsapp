@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('status/media');
 const {
   registerCommand,
 } = require('./deps');
@@ -58,7 +59,7 @@ registerCommand({
       return repondre("Ce type de statut n'est pas pris en charge.");
     }
   } catch (err) {
-    console.error("Erreur lors du téléchargement du statut :", err);
+    logger.error({ err }, "Erreur lors du téléchargement du statut");
   }
 });
 registerCommand({
@@ -115,7 +116,7 @@ registerCommand({
       return repondre("❌ Ce type de statut n'est pas pris en charge.");
     }
   } catch (err) {
-    console.error("Erreur lors du renvoi du statut :", err.message || err);
+    logger.error({ err }, "Erreur lors du renvoi du statut");
     return repondre("❌ Une erreur est survenue pendant le traitement.");
   }
 });

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('search/entertainment/lyrics');
 const { registerCommand } = require('../register');
 const { axios, config, translate, Sticker, StickerTypes } = require('../deps');
 registerCommand({
@@ -42,7 +43,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur API Lyrics :", err.message);
+    logger.error({ err }, "Erreur API Lyrics");
     repondre("❌ Une erreur s'est produite lors de la récupération des paroles.");
   }
 });

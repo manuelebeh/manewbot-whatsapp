@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/messages');
 const { registerCommand } = require('../../lib/commands');
 const { requireOwner } = require('../../lib/require-owner');
 
@@ -93,7 +94,7 @@ registerCommand(
       );
       await repondre('🧹 Tous les messages ont été supprimés avec succès.');
     } catch (err) {
-      console.error('Erreur lors de la suppression :', err);
+      logger.error({ err }, 'Erreur lors de la suppression');
       repondre('❌ Erreur lors de la suppression des messages.');
     }
   }

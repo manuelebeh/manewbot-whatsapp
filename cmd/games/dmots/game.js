@@ -95,7 +95,9 @@ registerCommand({
         });
         return;
       }
-    } catch {}
+    } catch {
+      // délai d'inscription écoulé
+    }
   }
   if (false3) {
     return;

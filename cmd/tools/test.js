@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('tools/test');
 const { registerCommand } = require('./register');
 const { config, WA_CONF, stylize } = require('./deps');
 const { sendThemedCaption } = require('../../lib/menu-helpers');
@@ -21,7 +22,7 @@ registerCommand({
   try {
     await sendThemedCaption(sock, chatJid, ms, caption, stylize, WA_CONF);
   } catch (err) {
-    console.error('Erreur dans test:', err);
+    logger.error({ err }, 'Erreur dans test');
     const fallback =
       '🌐 Bienvenue sur *Manewbot*, votre bot WhatsApp multi-device.\n' +
       '🔍 Tapez *' +

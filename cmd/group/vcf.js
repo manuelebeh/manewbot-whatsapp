@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/vcf');
 const fs = require('fs');
 const { Ranks } = require('../../database/rank');
 const { registerCommand } = require('../../lib/commands');
@@ -76,7 +77,7 @@ registerCommand({
     });
     fs.unlinkSync(url2);
   } catch (err) {
-    console.error("Erreur lors du traitement de la commande vcf:", err);
+    logger.error({ err }, "Erreur lors du traitement de la commande vcf");
     return sock.sendMessage(chatJid, {
       text: "Une erreur est survenue lors du traitement de la commande vcf."
     }, {

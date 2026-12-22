@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('search/shazam');
 const { registerCommand } = require('./register');
 const { config, ytdl, fs, acr } = require('./deps');
 
@@ -54,7 +55,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur Shazam :", err);
+    logger.error({ err }, "Erreur Shazam");
     repondre("Échec de la reconnaissance.");
   }
 });

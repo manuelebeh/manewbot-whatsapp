@@ -2,7 +2,7 @@
 
 const dotenv = require('dotenv');
 
-dotenv.config({ override: true });
+dotenv.config({ override: true, quiet: true });
 
 module.exports = {
   PREFIXE: process.env.PREFIXE || '.',

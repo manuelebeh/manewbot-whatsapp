@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('tools/translate');
 const { registerCommand } = require('./register');
 const { translate, prefixe } = require('./deps');
 
@@ -40,7 +41,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur lors de la traduction:", err);
+    logger.error({ err }, "Erreur lors de la traduction");
     await sock.sendMessage(chatJid, {
       text: "Erreur lors de la traduction. Vérifiez la langue et le texte fournis."
     }, {

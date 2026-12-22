@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../lib/logger').child('connect');
 const { DataTypes } = require('sequelize');
 const sequelize = require('./sequelize');
 const { localAuthExists } = require('./session');
@@ -25,11 +26,9 @@ const Connect = sequelize.define(
 
 async function saveSecondSession(numero) {
   if (!localAuthExists(numero)) {
-    console.error(
-      'Aucune session locale dans auth/' +
+    logger.error('Aucune session locale dans auth/' +
         numero +
-        '/. Appairez d\'abord ce compte.'
-    );
+        '/. Appairez d\'abord ce compte.');
     return false;
   }
 
@@ -38,10 +37,10 @@ async function saveSecondSession(numero) {
       where: { numero },
       defaults: { numero, session_id: null },
     });
-    console.log('Session secondaire enregistrée : ' + numero);
+    logger.info('Session secondaire enregistrée : ' + numero);
     return true;
   } catch (error) {
-    console.error('Erreur enregistrement session :', error.message);
+    logger.error({ err: error }, 'Erreur enregistrement session');
     return false;
   }
 }

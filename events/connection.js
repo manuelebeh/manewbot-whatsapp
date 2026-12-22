@@ -11,6 +11,8 @@ const evt = require('../lib/commands');
 
 const { buildForwardContextInfo } = require('../lib/forward-context');
 
+const logger = require('../lib/logger').child('connexion');
+
 let restartCount = 0;
 let wasOpen = false;
 
@@ -43,19 +45,6 @@ function buildStatusBanner() {
   );
 }
 
-function buildOnlineBox() {
-  const nomBot = config.NOM_BOT || 'Manewbot';
-  return (
-    '\n╭─────────────────╮\n' +
-    '│                  \n' +
-    '│   🎉 ' +
-    nomBot.toUpperCase() +
-    ' ONLINE 🎉  \n' +
-    '│                  \n' +
-    '╰─────────────────╯\n'
-  );
-}
-
 async function connection_update(
   update,
   sock,
@@ -66,21 +55,22 @@ async function connection_update(
 
   switch (connection) {
     case 'connecting':
-      console.log('🌍 Connexion en cours...');
+      logger.info('Connexion en cours');
       break;
 
     case 'open':
-      console.log(buildOnlineBox());
-      console.log("🔄 Synchronisation des variables d'environnement...");
       await manage_env();
-      console.log('✅ Variables synchronisées.');
+      logger.debug('Variables d\'environnement synchronisées');
       await installMissingDependencies();
       await reloadCommands();
       await delay(1000);
 
       if (!wasOpen) {
         const banner = buildStatusBanner();
-        console.log(banner);
+        logger.info(
+          { commandes: evt.cmd.length, mode: config.MODE, prefixe: config.PREFIXE, version: pkg.version },
+          'Connecté'
+        );
         const nomBot = config.NOM_BOT || 'Manewbot';
         await sock.sendMessage(decodeJid(sock.user.id), {
           text: banner,
@@ -98,11 +88,11 @@ async function connection_update(
       const code = lastDisconnect?.error?.output?.statusCode;
 
       if (code === DisconnectReason.loggedOut) {
-        console.log('❌ Session déconnectée — scannez à nouveau le QR code.');
+        logger.error('Session déconnectée : scannez à nouveau le QR code');
         return;
       }
 
-      console.log('⚠️ Connexion perdue, reconnexion...');
+      logger.warn('Connexion perdue, reconnexion');
       if (restartCount >= 3) return;
 
       restartCount++;

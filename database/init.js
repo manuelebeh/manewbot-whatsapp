@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../lib/logger').child('init');
 const { DataTypes } = require('sequelize');
 const sequelize = require('./sequelize');
 
@@ -71,7 +72,7 @@ async function initDatabase() {
 }
 
 const ready = initDatabase().catch((err) => {
-  console.error('Erreur initialisation base de données :', err);
+  logger.error({ err: err }, 'Erreur initialisation base de données');
 });
 
 module.exports = { initDatabase, ready };

@@ -21,54 +21,37 @@ describe('bot-log', () => {
     assert.equal(resolveMessageLogMode(), 'off');
 
     process.env.LOG_MESSAGES = '';
-    process.env.NODE_ENV = 'production';
     assert.equal(resolveMessageLogMode(), 'off');
-
-    delete process.env.NODE_ENV;
-    assert.equal(resolveMessageLogMode(), 'minimal');
   });
 
-  it('logIncomingMessage respects off mode', () => {
-    const logs = [];
-    const original = console.log;
-    console.log = (...args) => logs.push(args.join(' '));
+  const message = {
+    pushName: 'Test',
+    senderJid: '221@test.s.whatsapp.net',
+    sourceLabel: 'privé',
+    contentType: 'text',
+    viewOnce: false,
+    messageText: 'secret',
+  };
 
-    try {
-      process.env.LOG_MESSAGES = 'off';
-      logIncomingMessage({
-        pushName: 'Test',
-        senderJid: '221@test.s.whatsapp.net',
-        sourceLabel: 'privé',
-        contentType: 'text',
-        viewOnce: false,
-        messageText: 'secret',
-      });
-      assert.equal(logs.length, 0);
-    } finally {
-      console.log = original;
-    }
+  function record(mode) {
+    const calls = [];
+    process.env.LOG_MESSAGES = mode;
+    logIncomingMessage(message, { info: (fields) => calls.push(JSON.stringify(fields)) });
+    return calls;
+  }
+
+  it('logIncomingMessage respects off mode', () => {
+    assert.equal(record('off').length, 0);
   });
 
   it('logIncomingMessage omits text in minimal mode', () => {
-    const logs = [];
-    const original = console.log;
-    console.log = (...args) => logs.push(args.join('\n'));
+    const calls = record('minimal');
+    assert.equal(calls.length, 1);
+    assert.match(calls[0], /Test/);
+    assert.doesNotMatch(calls[0], /secret/);
+  });
 
-    try {
-      process.env.LOG_MESSAGES = 'minimal';
-      logIncomingMessage({
-        pushName: 'Test',
-        senderJid: '221@test.s.whatsapp.net',
-        sourceLabel: 'privé',
-        contentType: 'text',
-        viewOnce: false,
-        messageText: 'secret',
-      });
-      assert.equal(logs.length, 1);
-      assert.match(logs[0], /Test/);
-      assert.doesNotMatch(logs[0], /secret/);
-    } finally {
-      console.log = original;
-    }
+  it('logIncomingMessage includes text in full mode', () => {
+    assert.match(record('full')[0], /secret/);
   });
 });

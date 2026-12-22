@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('antispam');
 const {
   Antispam,
   AntispamWarnings
@@ -32,7 +33,7 @@ async function antispam(sock, chatJid, msg, senderJid, isGroup, isAdmin, isBotAd
           }
         });
       } catch (deleteErr) {
-        console.error(deleteErr);
+        logger.error({ err: deleteErr }, 'Traitement en échec');
       }
       return;
     }
@@ -69,7 +70,7 @@ async function antispam(sock, chatJid, msg, senderJid, isGroup, isAdmin, isBotAd
               }
             });
           } catch (deleteErr) {
-            console.error(deleteErr);
+            logger.error({ err: deleteErr }, 'Traitement en échec');
           }
         }
         const mentionTag = "@" + senderJid.split("@")[0];
@@ -135,14 +136,14 @@ async function antispam(sock, chatJid, msg, senderJid, isGroup, isAdmin, isBotAd
               break;
           }
         } catch (actionErr) {
-          console.error(actionErr);
+          logger.error({ err: actionErr }, 'Traitement en échec');
         }
         messageStore[chatJid][senderJid] = userMessages.slice(-1);
         break;
       }
     }
   } catch (err) {
-    console.error("Erreur dans Antispam:", err);
+    logger.error({ err }, "Erreur dans Antispam");
   }
 }
 module.exports = { antispam };

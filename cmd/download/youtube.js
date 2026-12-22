@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('download/youtube');
 const { registerCommand } = require('./register');
 const { config, buildYoutubeDownloadUrl, serviceNotConfiguredMessage, ytdl, axios, resolveArgsWithLink } = require('./deps');
 
@@ -53,7 +54,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("❌ Erreur lors du téléchargement de la chanson.");
   }
 });
@@ -96,7 +97,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("❌ Erreur lors du téléchargement de la vidéo.");
   }
 });
@@ -130,7 +131,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("Impossible de télécharger l'audio.");
   }
 });
@@ -164,7 +165,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("Impossible de télécharger la vidéo.");
   }
 });

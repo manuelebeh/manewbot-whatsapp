@@ -124,7 +124,9 @@ registerCommand({
     if (statusList.length > 0 && statusList[0].status) {
       bio = typeof statusList[0].status === "string" ? statusList[0].status : statusList[0].status.status || "Pas de bio";
     }
-  } catch {}
+  } catch {
+    // bio privée ou indisponible
+  }
   const profileCaption = "👤 Nom: " + displayName + "\n📱 Numéro: " + phoneNumber + "\n💬 Bio: " + bio;
   await sock.sendMessage(chatJid, {
     image: {

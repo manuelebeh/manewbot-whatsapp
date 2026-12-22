@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('owner/ban/onlyadmins');
 const { registerCommand } = require('../../../lib/commands');
 const { Bans, OnlyAdmins } = require('../../../database/ban');
 const { requireOwner, ownerReply } = require('../../../lib/require-owner');
@@ -48,7 +49,7 @@ registerCommand(
       await OnlyAdmins.destroy({ where: { id: chatJid } });
       return repondre('❌ Mode only-admin **désactivé** pour ce groupe.');
     } catch (err) {
-      console.error('Erreur onlyadmins:', err);
+      logger.error({ err }, 'Erreur onlyadmins');
       return repondre("❌ Une erreur s'est produite. Veuillez réessayer.");
     }
   }

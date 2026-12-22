@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('search/web');
 const { registerCommand } = require('./register');
 const { axios, config, wiki, translate } = require('./deps');
 
@@ -54,7 +55,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur dans la recherche Google :", err);
+    logger.error({ err }, "Erreur dans la recherche Google");
     await bot.sendMessage(jid, {
       text: "❗ Une erreur est survenue lors de la recherche sur Google. Veuillez réessayer."
     }, {
@@ -89,7 +90,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur dans la recherche Wikipédia :", err);
+    logger.error({ err }, "Erreur dans la recherche Wikipédia");
     await bot.sendMessage(jid, {
       text: "❗ Une erreur est survenue lors de la recherche sur Wikipédia. Veuillez réessayer."
     }, {
@@ -137,7 +138,7 @@ registerCommand({
       });
     }
   } catch (err) {
-    console.error("Erreur lors de la récupération des données GitHub :", err.message);
+    logger.error({ err }, "Erreur lors de la récupération des données GitHub");
     bot.sendMessage(jid, {
       text: "❗ Impossible de récupérer les données GitHub.\n" + err.message
     }, {

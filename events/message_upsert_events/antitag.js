@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('antitag');
 const {
   Antitag,
   Antitag_warnings
@@ -93,12 +94,12 @@ async function antitag(sock, msg, chatJid, contentType, isGroup, isBotAdmin, isA
               }
               break;
             default:
-              console.error("Action inconnue : " + antitagConfig.type);
+              logger.error("Action inconnue : " + antitagConfig.type);
           }
         }
       }
     } catch (err) {
-      console.error("Erreur dans le système Antitag :", err);
+      logger.error({ err }, "Erreur dans le système Antitag");
     }
   }
 }

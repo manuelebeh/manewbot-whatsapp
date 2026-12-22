@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('tools/menus/theme');
 const { registerCommand, cmd } = require('../register');
 const { fs, config, pkg, stylize, WA_CONF } = require('../deps');
 const {
@@ -100,7 +101,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur dans la commande theme :", err);
+    logger.error({ err }, "Erreur dans la commande theme");
     return sock.sendMessage(chatJid, {
       text: "❌ Une erreur est survenue lors du traitement de la commande."
     }, {

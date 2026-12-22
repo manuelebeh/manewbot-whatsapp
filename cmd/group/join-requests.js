@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/join-requests');
 const { registerCommand } = require('../../lib/commands');
 
 async function gererDemandesIndividuellement(chatJid, action, sock, ctx) {
@@ -52,7 +53,7 @@ async function gererDemandesIndividuellement(chatJid, action, sock, ctx) {
         processed++;
         await new Promise((resolve) => setTimeout(resolve, 500));
       } catch (err) {
-        console.error(`❌ Erreur ${action} pour ${jid} :`, err.message);
+        logger.error({ err }, `Erreur ${action} pour ${jid}`);
       }
     }
 
@@ -63,7 +64,7 @@ async function gererDemandesIndividuellement(chatJid, action, sock, ctx) {
       { text: `${icon} ${processed} demande(s) ${label}.`, quoted: ms }
     );
   } catch (err) {
-    console.error('❌ Erreur générale :', err);
+    logger.error({ err }, 'Erreur générale');
     sock.sendMessage(chatJid, { text: '❌ Une erreur est survenue.', quoted: ms });
   }
 }

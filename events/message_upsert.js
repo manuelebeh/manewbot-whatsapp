@@ -1,3 +1,4 @@
+const logger = require('../lib/logger').child('message_upsert');
 const {
   rankAndLevelUp,
   lecture_status,
@@ -97,7 +98,7 @@ async function message_upsert(upsert, sock) {
           if (stickCmd) await runCommand(stickCmd, true);
         }
       } catch (err) {
-        console.error('Erreur sticker command:', err);
+        logger.error({ err }, 'Erreur sticker command');
       }
     }
 
@@ -120,7 +121,7 @@ async function message_upsert(upsert, sock) {
     autoread_msg(sock, msg.key);
     autoreact_msg(sock, msg, chatJid);
   } catch (err) {
-    console.error('❌ Erreur(message.upsert):', err);
+    logger.error({ err }, 'Erreur(message.upsert)');
   }
 }
 

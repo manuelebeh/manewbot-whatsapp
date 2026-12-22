@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('tools/devtools');
 const { registerCommand } = require('./register');
 const { fs, path, spawn, AdmZip } = require('./deps');
 const { requireOwner, ownerReply } = require('../../lib/require-owner');
@@ -72,7 +73,7 @@ registerCommand({
       }
     });
   } catch (tmp4) {
-    console.error(tmp4);
+    logger.error({ err: tmp4 }, 'Traitement en échec');
     repondre("Une erreur est survenue lors du clonage du dépôt.");
   }
 });

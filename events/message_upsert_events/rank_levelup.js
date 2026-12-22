@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('rank_levelup');
 const {
   levels,
   calculateLevel
@@ -46,7 +47,7 @@ async function rankAndLevelUp(sock, chatJid, messageText, senderJid, pushName) {
     rankRecord.level = newLevel;
     await rankRecord.save();
   } catch (err) {
-    console.error("Erreur dans rankAndLevelUp:", err);
+    logger.error({ err }, "Erreur dans rankAndLevelUp");
   }
 }
 module.exports = { rankAndLevelUp };

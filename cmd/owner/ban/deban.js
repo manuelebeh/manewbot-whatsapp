@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('owner/ban/deban');
 const { registerCommand } = require('../../../lib/commands');
 const { Bans, OnlyAdmins } = require('../../../database/ban');
 const { requireOwner, ownerReply } = require('../../../lib/require-owner');
@@ -37,7 +38,7 @@ registerCommand(
         { mentions: [targetJid] }
       );
     } catch (err) {
-      console.error("Erreur lors de l'exécution de la commande debannir :", err);
+      logger.error({ err }, "Erreur lors de l'exécution de la commande debannir");
       return repondre("Une erreur s'est produite.");
     }
   }

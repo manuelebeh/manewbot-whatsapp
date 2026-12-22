@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('tools/capture');
 const { registerCommand } = require('./register');
 const { config, axios } = require('./deps');
 const { trimBase, serviceNotConfiguredMessage } = require('../../lib/service-urls');
@@ -43,7 +44,7 @@ registerCommand({
       caption: "Voici la capture d'écran de: " + urlCheck.href
     }, { quoted: ms });
   } catch (err) {
-    console.error("Erreur lors de la capture de l'écran:", err.message);
+    logger.error({ err }, "Erreur lors de la capture de l'écran");
     await sock.sendMessage(chatJid, {
       text: "Une erreur est survenue lors de la capture du site. Veuillez réessayer plus tard."
     }, { quoted: ms });

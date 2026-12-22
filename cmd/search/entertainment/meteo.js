@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('search/entertainment/meteo');
 const { registerCommand } = require('../register');
 const { axios, config, translate, Sticker, StickerTypes } = require('../deps');
 registerCommand({
@@ -60,7 +61,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur lors de la récupération des données météo :", err.message);
+    logger.error({ err }, "Erreur lors de la récupération des données météo");
     await bot.sendMessage(jid, {
       text: "❗ Impossible de trouver cette ville. Vérifiez l'orthographe et réessayez !"
     }, {

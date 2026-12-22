@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('games/tictactoe');
 const { registerCommand } = require('./register');
 const { axios, config, fs, activeGames } = require('./deps');
 
@@ -125,7 +126,9 @@ registerCommand({
                 quoted: ms
               });
             }
-          } else if (moveText.toLowerCase().startsWith(config.PREFIXE + "ttt")) {} else {
+          } else if (moveText.toLowerCase().startsWith(config.PREFIXE + "ttt")) {
+          // relance de la commande pendant la partie : ignorée
+        } else {
             await sock.sendMessage(chatJid, {
               text: "❌ *Entrée invalide !* Réponds avec un chiffre entre 1 et 9.",
               mentions: players
@@ -173,7 +176,7 @@ registerCommand({
         quoted: ms
       });
     } else {
-      console.error(err);
+      logger.error({ err }, 'Traitement en échec');
     }
     delete activeGames[auteur_Message];
     delete activeGames[opponentJid];

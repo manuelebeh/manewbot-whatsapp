@@ -27,8 +27,13 @@ module.exports = [
       'no-undef': 'error',
       'no-unreachable': 'error',
       'no-duplicate-case': 'error',
-      'no-empty': ['warn', { allowEmptyCatch: true }],
+      'no-empty': ['error', { allowEmptyCatch: false }],
+      'no-console': 'error',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
     },
+  },
+  {
+    files: ['test/**/*.js'],
+    rules: { 'no-console': 'off' },
   },
 ];

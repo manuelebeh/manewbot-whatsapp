@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('cache_jid');
 const fs = require('fs');
 const { getGroupMetadata } = require('../../lib/groupe_cache');
 const path = require('path');
@@ -43,7 +44,7 @@ async function getJid(participantId, groupJid, sock, retryCount = 0) {
     if (retryCount < 2) {
       return getJid(participantId, groupJid, sock, retryCount + 1);
     }
-    console.error("❌ Erreur dans getJid après 3 tentatives:", err.message);
+    logger.error({ err }, "Erreur dans getJid après 3 tentatives");
     return null;
   }
 }

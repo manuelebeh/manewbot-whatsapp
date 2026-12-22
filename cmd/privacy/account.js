@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('privacy/account');
 const { registerCommand } = require('./deps');
 const config = require('../../set');
 
@@ -42,7 +43,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     await repondre("Erreur lors de la récupération des paramètres de confidentialité.");
   }
 });
@@ -67,7 +68,7 @@ registerCommand({
     await bot.updateProfileStatus(bio);
     await repondre("Statut de profil mis à jour.");
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     await repondre("Erreur lors de la mise à jour du statut.");
   }
 });

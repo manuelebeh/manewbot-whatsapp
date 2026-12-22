@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('logo/textpro');
 const { registerCommand } = require('../../lib/commands');
 const config = require('../../set');
 const { textmaker } = require('../../lib/textmaker');
@@ -69,7 +70,7 @@ function addTextproCommand(commandName, urlOrPath, textType) {
         quoted: ms
       });
     } catch (err) {
-      console.error("Erreur avec la commande " + commandName + ":", err.message || err);
+      logger.error({ err }, "Erreur avec la commande " + commandName + "");
       await bot.sendMessage(jid, {
         text: "Une erreur est survenue lors de la génération du logo : " + err.message
       }, {

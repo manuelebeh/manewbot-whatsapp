@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('reaction/deps');
 const { registerCommand } = require('../../lib/commands');
 const config = require('../../set');
 const axios = require('axios');
@@ -82,7 +83,7 @@ function addReactionCommand(commandName, action) {
         mentions: resolvedTarget ? [auteur_Message, resolvedTarget] : [auteur_Message],
       }, { quoted: ms });
     } catch (err) {
-      console.error('Erreur avec la commande ' + commandName + ':', err);
+      logger.error({ err }, 'Erreur avec la commande ' + commandName + '');
       await repondre({ text: 'Désolé, une erreur est survenue lors du traitement de la commande.' });
     }
   });

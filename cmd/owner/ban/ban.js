@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('owner/ban/ban');
 const { registerCommand } = require('../../../lib/commands');
 const { Bans, OnlyAdmins } = require('../../../database/ban');
 const { requireOwner, ownerReply } = require('../../../lib/require-owner');
@@ -39,7 +40,7 @@ registerCommand(
         mentions: [targetJid],
       });
     } catch (err) {
-      console.error("Erreur lors de l'exécution de la commande ban :", err);
+      logger.error({ err }, "Erreur lors de l'exécution de la commande ban");
       return repondre("Une erreur s'est produite.");
     }
   }

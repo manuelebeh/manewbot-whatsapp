@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../lib/logger').child('group_participants_update');
 const { GroupSettings, Events2 } = require('../database/events');
 const { Sudo } = require('../database/sudo');
 const { getGroupMetadata, isRateLimitError } = require('../lib/groupe_cache');
@@ -88,13 +89,10 @@ async function group_participants_update(participantUpdate, sock) {
     }
   } catch (err) {
     if (isRateLimitError(err)) {
-      console.warn(
-        '⚠️ group_participants_update ignoré (rate-overlimit) :',
-        participantUpdate.id
-      );
+      logger.warn({ groupe: participantUpdate.id }, 'Événement ignoré (rate-overlimit)');
       return;
     }
-    console.error('❌ Erreur group_participants_update :', err);
+    logger.error({ err }, 'Erreur group_participants_update');
   }
 }
 

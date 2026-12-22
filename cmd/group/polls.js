@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/polls');
 const { registerCommand } = require('../../lib/commands');
 
 registerCommand({
@@ -34,7 +35,7 @@ registerCommand({
       repondre("Seuls les administrateurs peuvent utiliser cette commande.");
     }
   } catch (err) {
-    console.error("Erreur lors de l'envoi du sondage :", err);
+    logger.error({ err }, "Erreur lors de l'envoi du sondage");
     repondre("Une erreur est survenue lors de la création du sondage.");
   }
 });
@@ -71,7 +72,7 @@ registerCommand({
       repondre("Seuls les administrateurs peuvent utiliser cette commande.");
     }
   } catch (err) {
-    console.error("Erreur lors de l'envoi du sondage :", err);
+    logger.error({ err }, "Erreur lors de l'envoi du sondage");
     repondre("Une erreur est survenue lors de la création du sondage.");
   }
 });

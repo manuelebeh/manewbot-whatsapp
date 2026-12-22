@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('search/entertainment/imdb');
 const { registerCommand } = require('../register');
 const { axios, config, translate, Sticker, StickerTypes } = require('../deps');
 const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
@@ -74,7 +75,7 @@ registerCommand({
       });
     }
   } catch (err) {
-    console.error("Erreur lors de la récupération des données IMDB :", err.message);
+    logger.error({ err }, "Erreur lors de la récupération des données IMDB");
     bot.sendMessage(jid, {
       text: "❗ Une erreur s'est produite lors de la recherche du film.\n" + err.message
     }, {

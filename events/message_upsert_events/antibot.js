@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('antibot');
 const {
   Antibot,
   AntibotWarnings
@@ -94,13 +95,13 @@ async function antibot(sock, chatJid, msg, isGroup, isAdmin, isBotAdmin, senderJ
               }
               break;
             default:
-              console.error("Action inconnue : " + antibotConfig.type);
+              logger.error("Action inconnue : " + antibotConfig.type);
           }
         }
       }
     }
   } catch (err) {
-    console.error("Erreur dans le système Anti-Bot :", err);
+    logger.error({ err }, "Erreur dans le système Anti-Bot");
   }
 }
 module.exports = { antibot };

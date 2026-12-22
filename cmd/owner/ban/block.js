@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('owner/ban/block');
 const { registerCommand } = require('../../../lib/commands');
 const { Bans, OnlyAdmins } = require('../../../database/ban');
 const { requireOwner, ownerReply } = require('../../../lib/require-owner');
@@ -22,7 +23,7 @@ registerCommand(
       await sock.updateBlockStatus(chatJid, 'block');
       repondre('✅ Utilisateur bloqué avec succès.');
     } catch (err) {
-      console.error('Erreur block:', err);
+      logger.error({ err }, 'Erreur block');
       repondre("Impossible de bloquer l'utilisateur.");
     }
   }

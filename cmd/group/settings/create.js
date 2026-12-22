@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('group/settings/create');
 const { registerCommand } = require('../../../lib/commands');
 
 registerCommand({
@@ -36,7 +37,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("❌ Erreur lors de la création du groupe :", err);
+    logger.error({ err }, "Erreur lors de la création du groupe");
     await sock.sendMessage(chatJid, {
       text: "❌ Une erreur est survenue lors de la création du groupe."
     }, {

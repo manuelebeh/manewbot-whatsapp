@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('conversion/text-media');
 const { registerCommand } = require('./register');
 const { fs, path, os, axios, FormData, readFileSync, config, Sticker, StickerTypes, spawn, saveSpeechToFile, sharp, Ranks, uploadToCatbox, alea, isSupportedFile, fusionCache, remini, convertWebpToMp4 } = require('./media');
 const {
@@ -46,7 +47,7 @@ registerCommand({
     );
     fs.unlinkSync(outputPath);
   } catch (err) {
-    console.error('Erreur TTS :', err.message || err);
+    logger.error({ err }, 'Erreur TTS');
     return sock.sendMessage(
       chatJid,
       {
@@ -95,7 +96,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("❌ Une erreur est survenue lors de la génération du sticker animé.");
   }
 });
@@ -138,7 +139,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("❌ Une erreur est survenue lors de la génération du sticker.");
   }
 });

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('tools/menus/description');
 const { registerCommand, cmd } = require('../register');
 const { fs, config, pkg, stylize, WA_CONF } = require('../deps');
 const {
@@ -93,7 +94,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur dans description :", err);
+    logger.error({ err }, "Erreur dans description");
     await sock.sendMessage(chatJid, {
       text: "❌ Une erreur s’est produite dans le menu description."
     }, {

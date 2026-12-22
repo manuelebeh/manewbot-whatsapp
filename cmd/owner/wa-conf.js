@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/wa-conf');
 const { registerCommand } = require('../../lib/commands');
 const { requireOwner, ownerReply } = require('../../lib/require-owner');
 const config = require('../../set');
@@ -120,7 +121,7 @@ registerCommand(
         `Le message de level up est maintenant ${mode === 'oui' ? 'activé' : 'désactivé'}.`
       );
     } catch (err) {
-      console.error('Erreur commande levelup :', err);
+      logger.error({ err }, 'Erreur commande levelup');
       return repondre('Une erreur est survenue.');
     }
   }
@@ -190,7 +191,7 @@ registerCommand(
       await row.save();
       return repondre('✅ Antidelete configuré sur : *' + configValue + '*');
     } catch (err) {
-      console.error('Erreur antidelete :', err);
+      logger.error({ err }, 'Erreur antidelete');
       repondre("❌ Une erreur s'est produite lors de la configuration de l'antidelete.");
     }
   }

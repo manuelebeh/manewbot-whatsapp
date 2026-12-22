@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('antilink');
 const {
   Antilink,
   Antilink_warnings
@@ -87,13 +88,13 @@ async function antilink(sock, chatJid, msg, messageText, isGroup, isAdmin, isBot
               }
               break;
             default:
-              console.error("⚠️ Action inconnue : " + antilinkConfig.type);
+              logger.error("Action inconnue : " + antilinkConfig.type);
           }
         }
       }
     }
   } catch (err) {
-    console.error("❌ Erreur dans le système Antilink :", err);
+    logger.error({ err }, "Erreur dans le système Antilink");
   }
 }
 module.exports = { antilink };

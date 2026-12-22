@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('image_edits/canvacord-registry');
 const { registerCommand } = require('../../lib/commands');
 const config = require('../../set');
 const { getServiceUrls, serviceNotConfiguredMessage } = require('../../lib/service-urls');
@@ -74,7 +75,7 @@ function genererCommandeCanvacord(effectName) {
         quoted: ms
       });
     } catch (err) {
-      console.error("Erreur avec la commande \"" + effectName + "\":", err);
+      logger.error({ err }, "Erreur avec la commande \"" + effectName + "\"");
     }
   });
 }

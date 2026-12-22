@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('fun/text');
 const { registerCommand } = require('./register');
 const { config, fancy, axios } = require('./deps');
 
@@ -134,7 +135,7 @@ registerCommand({
       quoted: ctx.ms
     });
   } catch (err) {
-    console.error("Erreur lors de la récupération des données :", err);
+    logger.error({ err }, "Erreur lors de la récupération des données");
     await sock.sendMessage(chatJid, {
       text: "❗ Impossible de récupérer les images. Réessaie plus tard."
     }, {

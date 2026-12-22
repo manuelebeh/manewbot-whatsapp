@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('download/instagram-twitter');
 const { registerCommand } = require('./register');
 const { igdl, twitterdl, axios, resolveArgsWithLink } = require('./deps');
 
@@ -46,7 +47,7 @@ registerCommand({
     }, {
       quoted: ms
     });
-    console.error("Error:", err);
+    logger.error({ err }, 'Traitement en échec');
   }
 });
 registerCommand({
@@ -92,6 +93,6 @@ registerCommand({
     }, {
       quoted: ms
     });
-    console.error("Error:", err);
+    logger.error({ err }, 'Traitement en échec');
   }
 });

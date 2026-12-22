@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/stick-cmd');
 const { registerCommand } = require('../../lib/commands');
 const { requireOwner } = require('../../lib/require-owner');
 const {
@@ -33,7 +34,7 @@ registerCommand(
       await set_stick_cmd(cmdName.toLowerCase(), hash);
       repondre('✅ Le sticker a été associé à la commande *' + cmdName + '*');
     } catch (err) {
-      console.error(err);
+      logger.error({ err }, 'Traitement en échec');
       repondre("Erreur lors de l'enregistrement.");
     }
   }

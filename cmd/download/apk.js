@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('download/apk');
 const { registerCommand } = require('./register');
 const { apkdl, axios, fs } = require('./deps');
 
@@ -62,7 +63,7 @@ registerCommand({
     });
     fs.unlinkSync(apkFilePath);
   } catch (err) {
-    console.error("Erreur lors du traitement de la commande apk:", err);
+    logger.error({ err }, "Erreur lors du traitement de la commande apk");
     repondre("*Erreur lors du traitement de la commande apk*");
   }
 });

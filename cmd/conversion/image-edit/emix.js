@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('conversion/image-edit/emix');
 const { registerCommand } = require('../register');
 const { fs, axios, config, Sticker, StickerTypes, sharp, uploadToCatbox, remini } = require('../media');
 const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
@@ -65,7 +66,7 @@ registerCommand({
       fs.unlinkSync(sourceMessage2);
     }
   } catch (err) {
-    console.error("Erreur:", err);
+    logger.error({ err }, 'Traitement en échec');
     return sock.sendMessage(chatJid, {
       text: "Une erreur est survenue lors de la recherche de l'image."
     }, {

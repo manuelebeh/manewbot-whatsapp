@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('tools/menus/allmenu');
 const { registerCommand, cmd } = require('../register');
 const { fs, config, pkg, stylize, WA_CONF } = require('../deps');
 const {
@@ -30,7 +31,7 @@ registerCommand({
 
     await sendThemedCaption(sock, chatJid, ms, body, stylize, WA_CONF);
   } catch (err) {
-    console.error('Erreur allmenu:', err);
+    logger.error({ err }, 'Erreur allmenu');
     await sock.sendMessage(
       chatJid,
       { text: 'Une erreur est survenue lors de l\'affichage du menu complet.' },

@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('mention');
 const {
   getMention
 } = require("../../database/mention");
@@ -66,7 +67,7 @@ async function mention(sock, chatJid, msg, contentType, isGroup, botJid, repondr
       }
     }
   } catch (err) {
-    console.error("Erreur dans mention:", err);
+    logger.error({ err }, "Erreur dans mention");
   }
 }
 module.exports = { mention };

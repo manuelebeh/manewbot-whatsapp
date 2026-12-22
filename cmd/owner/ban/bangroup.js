@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('owner/ban/bangroup');
 const { registerCommand } = require('../../../lib/commands');
 const { Bans, OnlyAdmins } = require('../../../database/ban');
 const { requireOwner, ownerReply } = require('../../../lib/require-owner');
@@ -31,7 +32,7 @@ registerCommand(
       }
       return repondre('Groupe banni avec succès.');
     } catch (err) {
-      console.error("Erreur lors de l'exécution de la commande bangroup :", err);
+      logger.error({ err }, "Erreur lors de l'exécution de la commande bangroup");
       return repondre("Une erreur s'est produite.");
     }
   }

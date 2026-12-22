@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('status/toggles');
 const {
   registerCommand, WA_CONF, config,
 } = require('./deps');
@@ -42,7 +43,7 @@ registerCommand({
     }
     return repondre("Utilisation :\nlecture_status on: Activer la lecture du statut\nlecture_status off: Désactiver la lecture du statut");
   } catch (err) {
-    console.error("Erreur lors de la configuration de lecture_status :", err);
+    logger.error({ err }, "Erreur lors de la configuration de lecture_status");
     repondre("Une erreur s'est produite lors de l'exécution de la commande.");
   }
 });
@@ -84,7 +85,7 @@ registerCommand({
     }
     return repondre("Utilisation :\ndl_status on: Activer le téléchargement du statut\ndl_status off: Désactiver le téléchargement du statut");
   } catch (err) {
-    console.error("Erreur lors de la configuration de dl_status :", err);
+    logger.error({ err }, "Erreur lors de la configuration de dl_status");
     repondre("Une erreur s'est produite lors de l'exécution de la commande.");
   }
 });
@@ -133,7 +134,7 @@ registerCommand({
     await waConf.save();
     return repondre("✅ Les likes automatiques sont maintenant activés avec l'emoji " + mode);
   } catch (err) {
-    console.error("❌ Erreur dans likestatus :", err);
+    logger.error({ err }, "Erreur dans likestatus");
     return repondre("❌ Une erreur s'est produite lors de la configuration.");
   }
 });

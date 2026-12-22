@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/tools');
 const axios = require('axios');
 const cheerio = require('cheerio');
 const { Sticker, StickerTypes } = require('wa-sticker-formatter');
@@ -77,7 +78,7 @@ registerCommand(
 
       repondre('✅ Tous les stickers ont été envoyés.');
     } catch (err) {
-      console.error(err);
+      logger.error({ err }, 'Traitement en échec');
       repondre("❌ Une erreur s'est produite lors du téléchargement des stickers.");
     }
   }
@@ -163,7 +164,7 @@ registerCommand(
         await ownerReply(sock, chatJid, ms, 'Aucun fichier média (images, vidéos, audios) trouvé.');
       }
     } catch (err) {
-      console.error(err);
+      logger.error({ err }, 'Traitement en échec');
       return ownerReply(
         sock,
         chatJid,

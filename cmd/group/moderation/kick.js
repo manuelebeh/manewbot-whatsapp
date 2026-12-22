@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('group/moderation/kick');
 const {
   registerCommand, groupReply, resolveModerationTarget, getAdminJids, filterKickableMembers, moderationDeniedText, requireGroup, requireGroupAdmin, requireBotAdmin, prepareKickall, canRunKickall, setWarn, delWarn, getLimit, setLimit, canModerateTarget,
 } = require('./deps');
@@ -44,7 +45,7 @@ registerCommand(
         mentions: [targetJid],
       });
     } catch (err) {
-      console.error('Erreur :', err);
+      logger.error({ err }, 'Traitement en échec');
       groupReply(sock, chatJid, ms, "Une erreur est survenue lors de l'exclusion.");
     }
   }

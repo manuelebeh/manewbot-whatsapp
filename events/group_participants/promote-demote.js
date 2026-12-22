@@ -71,7 +71,9 @@ async function handlePromoteDemote({
       let profilePicUrl = config.WELCOME_IMAGE_URL;
       try {
         profilePicUrl = await sock.profilePictureUrl(memberJid, 'image');
-      } catch {}
+      } catch {
+        // pas de photo de profil : image par défaut
+      }
       await sock.sendMessage(participantUpdate.id, {
         image: { url: profilePicUrl },
         caption: '🆙 ' + memberMention + ' a été promu par ' + authorMention + '.',
@@ -100,7 +102,9 @@ async function handlePromoteDemote({
       let profilePicUrl = config.WELCOME_IMAGE_URL;
       try {
         profilePicUrl = await sock.profilePictureUrl(memberJid, 'image');
-      } catch {}
+      } catch {
+        // pas de photo de profil : image par défaut
+      }
       await sock.sendMessage(participantUpdate.id, {
         image: { url: profilePicUrl },
         caption: '⬇️ ' + memberMention + ' a été rétrogradé par ' + authorMention + '.',

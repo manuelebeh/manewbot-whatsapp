@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('search/entertainment/anime');
 const { registerCommand } = require('../register');
 const { axios, config, translate, Sticker, StickerTypes } = require('../deps');
 const { validateRemoteMediaUrl } = require('../../../lib/url-safety');
@@ -39,7 +40,7 @@ registerCommand({
       quoted: ctx.ms
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     bot.sendMessage(jid, {
       text: "Une erreur est survenue lors de la récupération des informations de l'anime."
     }, {

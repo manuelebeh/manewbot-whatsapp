@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('fx_audio/audio-fx');
 const fs = require('fs');
 const { registerCommand } = require('../../lib/commands');
 const { runFfmpeg } = require('../../lib/ffmpeg');
@@ -30,15 +31,19 @@ function addAudioEffectCommand(commandName, ffmpegArgs) {
         quoted: ms
       });
     } catch (err) {
-      console.error("Erreur AudioFX :", err);
+      logger.error({ err }, "Erreur AudioFX");
       repondre("Erreur FFmpeg : " + err.message);
     } finally {
       try {
         fs.unlinkSync(inputPath);
-      } catch (_) {}
+      } catch (_) {
+        // fichier temporaire déjà supprimé
+      }
       try {
         fs.unlinkSync(outputPath);
-      } catch (_) {}
+      } catch (_) {
+        // fichier temporaire déjà supprimé
+      }
     }
   });
 }

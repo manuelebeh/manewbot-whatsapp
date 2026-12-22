@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('group/moderation/ckick');
 const {
   registerCommand, groupReply, resolveModerationTarget, getAdminJids, filterKickableMembers, moderationDeniedText, requireGroup, requireGroupAdmin, requireBotAdmin, prepareKickall, canRunKickall, setWarn, delWarn, getLimit, setLimit, canModerateTarget, GroupSettings,
 } = require('./deps');
@@ -44,7 +45,7 @@ registerCommand(
         await sock.groupParticipantsUpdate(chatJid, [targetJid], 'remove');
         await new Promise((resolve) => setTimeout(resolve, 500));
       } catch (err) {
-        console.error('Erreur exclusion ' + targetJid + ' :', err);
+        logger.error({ err, cible: targetJid }, 'Exclusion impossible');
       }
     }
 

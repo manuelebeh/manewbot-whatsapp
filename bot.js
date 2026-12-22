@@ -19,6 +19,7 @@ const { getMessage } = require('./lib/store');
 const { groupCache } = require('./lib/groupe_cache');
 const { localAuthExists, ensureAuthDir } = require('./database/session');
 const config = require('./set');
+const { child, captureConsole } = require('./lib/logger');
 const {
   message_upsert,
   group_participants_update,
@@ -33,7 +34,8 @@ const { getSecondAllSessions } = require('./database/connect');
 const MAX_SESSIONS = 30;
 const STARTUP_DELAY_MS = Number(process.env.STARTUP_DELAY_MS) || 45000;
 const SECONDARY_POLL_MS = 10000;
-const LOG_LEVEL = 'silent';
+const BAILEYS_LOG_LEVEL = 'silent';
+const logger = child('bot');
 const PRINCIPAL_FOLDER = 'principale';
 
 const sessionsActives = new Set();
@@ -58,13 +60,7 @@ function acquireInstanceLock() {
     if (oldPid && oldPid !== process.pid) {
       try {
         process.kill(oldPid, 0);
-        console.error(
-          'Une instance du bot tourne déjà (PID ' +
-            oldPid +
-            '). Arrêtez-la (Ctrl+C ou kill ' +
-            oldPid +
-            ') avant de relancer.'
-        );
+        logger.fatal({ pid: oldPid }, 'Une instance du bot tourne déjà : arrêtez-la avant de relancer');
         process.exit(1);
       } catch (_) {
         /* lock orphelin */
@@ -159,44 +155,7 @@ async function reconnectSession({ numero, isPrincipale }) {
   }
 }
 
-const SIGNAL_NOISE = [
-  'Closing session',
-  'SessionEntry',
-  'Decrypted message with closed session',
-];
-
-const DECRYPT_NOISE = [
-  'Bad MAC',
-  'Failed to decrypt',
-  'No matching sessions',
-];
-
-function lineIncludesNoise(line, patterns) {
-  return patterns.some((pattern) => line.includes(pattern));
-}
-
-console.info = function (...args) {
-  const line = args.join(' ');
-  if (lineIncludesNoise(line, SIGNAL_NOISE)) return;
-  console.log(...args);
-};
-
-console.warn = function (...args) {
-  const line = args.join(' ');
-  if (lineIncludesNoise(line, SIGNAL_NOISE)) return;
-  console.log(...args);
-};
-
-console.error = function (...args) {
-  const line = args.join(' ');
-  if (
-    lineIncludesNoise(line, DECRYPT_NOISE) ||
-    lineIncludesNoise(line, SIGNAL_NOISE)
-  ) {
-    return;
-  }
-  console.log(...args);
-};
+captureConsole();
 
 function createRetryCounterCache() {
   const store = new Map();
@@ -217,12 +176,12 @@ function authFolderFor({ numero, isPrincipale }) {
 
 async function startGenericSession({ numero, isPrincipale = false }) {
   if (sessionsSupprimees.has(numero)) {
-    console.log('Session ' + numero + ' supprimée, ignorée.');
+    logger.info({ session: numero }, 'Session supprimée, ignorée');
     return null;
   }
 
   if (instancesSessions.has(numero) && !reconnectingSessions.has(numero)) {
-    console.log('Session ' + numero + ' déjà active, démarrage ignoré.');
+    logger.debug({ session: numero }, 'Session déjà active, démarrage ignoré');
     return instancesSessions.get(numero);
   }
 
@@ -234,12 +193,8 @@ async function startGenericSession({ numero, isPrincipale = false }) {
 
   if (isFirstRun) {
     ensureAuthDir(authFolder);
-    console.log(
-      '┌─────────────────────────────────────────────────────┐\n' +
-      '│  Premier lancement : scannez le QR code ci-dessous  │\n' +
-      '│  avec WhatsApp > Appareils connectés > Connecter    │\n' +
-      '└─────────────────────────────────────────────────────┘'
-    );
+    // Écrit directement sur le terminal : c'est une consigne à l'utilisateur, pas un log.
+    process.stdout.write('\nPremier lancement : scannez le QR code avec WhatsApp > Appareils connectés.\n');
   }
 
   try {
@@ -248,14 +203,14 @@ async function startGenericSession({ numero, isPrincipale = false }) {
     );
     const { version } = await fetchLatestBaileysVersion();
 
-    const logger = pino({ level: LOG_LEVEL });
+    const baileysLogger = pino({ level: BAILEYS_LOG_LEVEL });
     const sock = makeWASocket({
       version,
       auth: {
         creds: state.creds,
-        keys: makeCacheableSignalKeyStore(state.keys, logger),
+        keys: makeCacheableSignalKeyStore(state.keys, baileysLogger),
       },
-      logger,
+      logger: baileysLogger,
       browser: Browsers.macOS('Desktop'),
       keepAliveIntervalMs: 10000,
       markOnlineOnConnect: false,
@@ -273,9 +228,7 @@ async function startGenericSession({ numero, isPrincipale = false }) {
     if (isFirstRun) {
       sock.ev.on('connection.update', ({ qr }) => {
         if (!qr) return;
-        console.log('\nScannez ce QR code avec WhatsApp :\n');
-        qrcode.generate(qr, { small: true });
-        console.log('');
+        qrcode.generate(qr, { small: true }, (code) => process.stdout.write('\n' + code + '\n'));
       });
     }
 
@@ -290,14 +243,13 @@ async function startGenericSession({ numero, isPrincipale = false }) {
       let disconnectCode;
       if (event.connection === 'close') {
         disconnectCode = event.lastDisconnect?.error?.output?.statusCode;
-        console.log(
-          'Déconnexion (' +
-            disconnectLabel(disconnectCode) +
-            ')' +
+        logger.warn(
+          { session: numero, motif: disconnectLabel(disconnectCode) },
+          'Déconnexion' +
             (disconnectCode === DisconnectReason.loggedOut
-              ? ' — scannez à nouveau le QR si besoin.'
+              ? ' : scannez à nouveau le QR code si besoin'
               : disconnectCode === DisconnectReason.connectionReplaced
-                ? ' — une autre connexion utilise cette session (autre processus ou WhatsApp Web).'
+                ? ' : une autre connexion utilise cette session'
                 : '')
         );
 
@@ -334,20 +286,11 @@ async function startGenericSession({ numero, isPrincipale = false }) {
 
     instancesSessions.set(numero, sock);
     sessionsActives.add(numero);
-    console.log(
-      'Session ' +
-        (isPrincipale ? 'principale' : 'secondaire ' + numero) +
-        ' démarrée.'
-    );
+    logger.info({ session: numero }, 'Session démarrée');
 
     return sock;
   } catch (error) {
-    console.error(
-      'Erreur démarrage session ' +
-        (isPrincipale ? PRINCIPAL_FOLDER : numero) +
-        ' :',
-      error.message
-    );
+    logger.error({ err: error, session: numero }, 'Démarrage de session impossible');
     return null;
   }
 }
@@ -364,10 +307,9 @@ async function stopSession(numero) {
     if (fs.existsSync(authPath)) {
       await fs.promises.rm(authPath, { recursive: true, force: true });
     }
-    console.log('Session ' + numero + ' arrêtée.');
-    console.log('Dossier auth/' + numero + ' supprimé.');
+    logger.info({ session: numero }, 'Session arrêtée et dossier auth supprimé');
   } catch (error) {
-    console.error('Erreur arrêt session ' + numero + ' :', error.message);
+    logger.error({ err: error, session: numero }, 'Arrêt de session impossible');
   }
 
   instancesSessions.delete(numero);
@@ -381,7 +323,7 @@ async function startSecondarySessions() {
   for (const active of sessionsActives) {
     if (active === PRINCIPAL_FOLDER) continue;
     if (!registeredNumbers.has(active)) {
-      console.log('Arrêt session secondaire orpheline : ' + active);
+      logger.info({ session: active }, 'Arrêt d\'une session secondaire orpheline');
       await stopSession(active);
     }
   }
@@ -400,10 +342,7 @@ async function startSecondarySessions() {
       try {
         await startGenericSession({ numero, isPrincipale: false });
       } catch (error) {
-        console.error(
-          'Erreur session secondaire ' + numero + ' :',
-          error.message
-        );
+        logger.error({ err: error, session: numero }, 'Session secondaire en échec');
       }
     }
   }
@@ -414,7 +353,7 @@ function surveillerNouvellesSessions() {
     try {
       await startSecondarySessions();
     } catch (error) {
-      console.error('Erreur surveillance sessions :', error.message);
+      logger.error({ err: error }, 'Surveillance des sessions en échec');
     }
   }, SECONDARY_POLL_MS);
 }
@@ -444,12 +383,9 @@ function startHealthCheck() {
   });
 
   app.listen(port, host, () => {
-    console.log('HTTP health check sur ' + host + ':' + port);
+    logger.info({ host, port }, 'Health check HTTP actif');
     if (host === '0.0.0.0') {
-      console.log(
-        'Attention : le port est exposé sur toutes les interfaces. ' +
-          'Préférez 127.0.0.1 (défaut) ou un pare-feu strict sur un VPS.'
-      );
+      logger.warn('Port exposé sur toutes les interfaces : préférez 127.0.0.1 ou un pare-feu strict');
     }
   });
 }
@@ -458,11 +394,11 @@ acquireInstanceLock();
 startHealthCheck();
 
 process.on('uncaughtException', (error) => {
-  console.error('uncaughtException :', error);
+  logger.fatal({ err: error }, 'uncaughtException');
 });
 
 process.on('unhandledRejection', (error) => {
-  console.error('unhandledRejection :', error);
+  logger.error({ err: error }, 'unhandledRejection');
 });
 
 (async () => {

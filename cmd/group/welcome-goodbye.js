@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/welcome-goodbye');
 const { registerCommand } = require('../../lib/commands');
 const { getGroupMetadata } = require('../../lib/groupe_cache');
 const { GroupSettings, Events2 } = require('../../database/events');
@@ -178,7 +179,7 @@ function registerWelcomeGoodbye(cmdName) {
           `✅ Nouveau message ${isWelcome ? 'de bienvenue' : "d'adieu"} enregistré avec succès !`
         );
       } catch (err) {
-        console.error(`❌ Erreur ${cmdName} :`, err);
+        logger.error({ err }, `Erreur ${cmdName}`);
         repondre('❌ Une erreur s\'est produite.');
       }
     }

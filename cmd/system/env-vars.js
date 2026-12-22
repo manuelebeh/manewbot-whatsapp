@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('system/env-vars');
 const { registerCommand } = require('./register');
 const { config, updateEnvFile, fs, path, ENV_FILE, CONFIG_ENV_FILE, formatConfigValue, isAllowedEnvKey, writeConfigEnv } = require('./deps');
 
@@ -33,7 +34,7 @@ registerCommand({
     config[key] = value;
     repondre("Variable mise à jour : " + key + " = " + formatConfigValue(key, value));
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("Une erreur est survenue lors de la mise à jour de la variable.");
   }
 });
@@ -65,7 +66,7 @@ registerCommand({
     delete config[key];
     repondre("Variable supprimée : " + key);
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("Une erreur est survenue lors de la suppression de la variable.");
   }
 });

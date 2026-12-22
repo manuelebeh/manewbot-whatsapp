@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('system/git-update');
 const { registerCommand } = require('./register');
 const { config, git, formatDateGMTFr } = require('./deps');
 
@@ -44,7 +45,7 @@ registerCommand({
       return repondre("✅ Le bot est déjà à jour.");
     }
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     return repondre("❌ Erreur lors de la vérification des mises à jour.");
   }
 });
@@ -98,7 +99,7 @@ registerCommand({
       process.exit(0);
     }, 1000);
   } catch (err) {
-    console.error("❌ Erreur de mise à jour :", err);
+    logger.error({ err }, "Erreur de mise à jour");
     await repondre("❌ Mise à jour échouée.");
   }
 });

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('conversion/stickers/circle');
 const { registerCommand } = require('../register');
 const { sendStickerFromReply, StickerTypes } = require('../sticker-helpers');
 
@@ -17,7 +18,7 @@ registerCommand({
   try {
     await sendStickerFromReply(sock, chatJid, ms, sourceMessage2, StickerTypes.CIRCLE);
   } catch (err) {
-    console.error('Erreur lors de la création du sticker :', err);
+    logger.error({ err }, 'Erreur lors de la création du sticker');
     await sock.sendMessage(
       chatJid,
       { text: 'Erreur lors de la création du sticker : ' + err.message },

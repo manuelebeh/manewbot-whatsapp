@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('group/moderation/kickall2');
 const {
   registerCommand, groupReply, resolveModerationTarget, getAdminJids, filterKickableMembers, moderationDeniedText, requireGroup, requireGroupAdmin, requireBotAdmin, prepareKickall, canRunKickall, setWarn, delWarn, getLimit, setLimit, canModerateTarget, GroupSettings,
 } = require('./deps');
@@ -28,7 +29,7 @@ registerCommand(
       await sock.groupParticipantsUpdate(chatJid, targets, 'remove');
       groupReply(sock, chatJid, ms, '✅ ' + targets.length + ' membre(s) ont été exclus.');
     } catch (err) {
-      console.error('❌ Erreur exclusion en masse :', err);
+      logger.error({ err }, 'Erreur exclusion en masse');
       groupReply(
         sock,
         chatJid,

@@ -1,3 +1,4 @@
+const logger = require('../lib/logger').child('group_update');
 const { groupCache, getGroupMetadata } = require('../lib/groupe_cache');
 
 async function group_update(updates, sock) {
@@ -14,7 +15,7 @@ async function group_update(updates, sock) {
       }
       await getGroupMetadata(sock, update.id);
     } catch (err) {
-      console.error('Erreur lors de la mise à jour du groupe :', err);
+      logger.error({ err }, 'Erreur lors de la mise à jour du groupe');
     }
   }
 }

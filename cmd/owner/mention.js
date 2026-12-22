@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/mention');
 const { registerCommand } = require('../../lib/commands');
 const { requireOwner } = require('../../lib/require-owner');
 const { setMention, delMention, getMention } = require('../../database/mention');
@@ -47,7 +48,7 @@ registerCommand(
       await setMention({ url, text: messageText, type: mediaType, mode: 'oui' });
       return repondre("✅ Mention de type '" + mediaType + "' enregistrée avec succès.");
     } catch (err) {
-      console.error('Erreur dans setmention:', err);
+      logger.error({ err }, 'Erreur dans setmention');
       repondre("Une erreur s'est produite lors de la configuration.");
     }
   }
@@ -69,7 +70,7 @@ registerCommand(
       await delMention();
       return repondre('✅ mention désactivé.');
     } catch (err) {
-      console.error('Erreur dans delmention:', err);
+      logger.error({ err }, 'Erreur dans delmention');
       repondre("Une erreur s'est produite.");
     }
   }
@@ -127,7 +128,7 @@ registerCommand(
           return repondre('Le type de média est inconnu ou non pris en charge.');
       }
     } catch (err) {
-      console.error('Erreur dans getmention:', err);
+      logger.error({ err }, 'Erreur dans getmention');
       repondre("Impossible d'afficher la configuration.");
     }
   }

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('conversion/video-quote/tovv');
 const { registerCommand } = require('../register');
 const { fs, path, os, axios, config, spawn, convertWebpToMp4 } = require('../media');
 
@@ -64,7 +65,7 @@ registerCommand({
       return repondre("Ce type de message en vue unique n'est pas pris en charge.");
     }
   } catch (err) {
-    console.error("Erreur lors de l'envoi du message en vue unique :", err.message || err);
+    logger.error({ err }, "Erreur lors de l'envoi du message en vue unique");
     return repondre("Une erreur est survenue lors du traitement du message.");
   }
 });

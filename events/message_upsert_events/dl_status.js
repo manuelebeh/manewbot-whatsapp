@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('dl_status');
 const {
   WA_CONF
 } = require("../../database/wa_conf");
@@ -38,7 +39,7 @@ async function dl_status(sock, chatJid, msg, botJid) {
           });
         }
       } catch (err) {
-        console.error("Erreur lors du traitement du message status:", err);
+        logger.error({ err }, "Erreur lors du traitement du message status");
       }
     }
   }

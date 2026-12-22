@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('owner/ban/deblock');
 const { registerCommand } = require('../../../lib/commands');
 const { Bans, OnlyAdmins } = require('../../../database/ban');
 const { requireOwner, ownerReply } = require('../../../lib/require-owner');
@@ -22,7 +23,7 @@ registerCommand(
       await sock.updateBlockStatus(chatJid, 'unblock');
       repondre('✅ Utilisateur débloqué avec succès.');
     } catch (err) {
-      console.error('Erreur deblock:', err);
+      logger.error({ err }, 'Erreur deblock');
       repondre("Impossible de débloquer l'utilisateur.");
     }
   }

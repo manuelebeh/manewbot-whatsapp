@@ -393,10 +393,12 @@ Keep `auth/` out of git (already ignored), with tight file permissions and encry
 
 | Variable | Recommendation |
 |----------|----------------|
-| `NODE_ENV=production` | No automatic `npm install` of deps on reconnect; message logs **off** by default |
+| `NODE_ENV=production` | No automatic `npm install` of deps on reconnect; JSON logs by default |
 | `AUTO_INSTALL_MISSING_DEPS=false` | Optional in prod (explicit; default off when `NODE_ENV=production`) |
 | `COMMAND_REACT` | `on` / `off`: react with an emoji when a command runs |
-| `LOG_MESSAGES` | `off` or `minimal` in prod (`full` only while debugging) |
+| `LOG_LEVEL` | `info` by default; `debug` adds stack traces and loading details |
+| `LOG_FORMAT` | `pretty` or `json` (default `json` when `NODE_ENV=production`) |
+| `LOG_MESSAGES` | Incoming messages: `off` by default, `minimal` (no text) or `full` |
 | `ENABLE_HEALTH_CHECK` | `false` on VPS unless you want a local probe on `127.0.0.1` |
 | API keys / `*_API_BASE` | From `.env` (see `.env.example`); empty means those commands stay off |
 | `TELEGRAM_BOT_TOKEN` | Needed for `tgs` (owner). Never commit it; revoke on BotFather if it leaked |

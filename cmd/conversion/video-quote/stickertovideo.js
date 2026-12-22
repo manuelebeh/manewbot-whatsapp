@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('conversion/video-quote/stickertovideo');
 const { registerCommand } = require('../register');
 const { fs, path, os, axios, config, spawn, convertWebpToMp4 } = require('../media');
 
@@ -39,7 +40,7 @@ registerCommand({
     });
     fs.unlinkSync(mediaPath2);
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     repondre("❌ Une erreur est survenue pendant la conversion.");
   }
 });

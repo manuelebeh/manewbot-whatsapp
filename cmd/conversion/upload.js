@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('conversion/upload');
 const { registerCommand } = require('./register');
 const { fs, path, os, axios, FormData, readFileSync, config, Sticker, StickerTypes, spawn, saveSpeechToFile, sharp, Ranks, uploadToCatbox, alea, isSupportedFile, fusionCache, remini, convertWebpToMp4 } = require('./media');
 
@@ -38,7 +39,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur lors de l'upload sur Catbox:", err);
+    logger.error({ err }, "Erreur lors de l'upload sur Catbox");
     await sock.sendMessage(chatJid, {
       text: "Erreur lors de la création du lien Catbox."
     }, {

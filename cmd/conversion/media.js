@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('conversion/media');
 const fs = require('fs');
 const { readFileSync } = require('fs');
 const path = require('path');
@@ -26,7 +27,7 @@ async function uploadToCatbox(filePath) {
     });
     return response.data;
   } catch (err) {
-    console.error('Erreur lors de l\'upload sur Catbox:', err);
+    logger.error({ err }, 'Erreur lors de l\'upload sur Catbox');
     throw new Error('Une erreur est survenue lors de l\'upload du fichier.');
   }
 }

@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('owner/sudo');
 const { registerCommand } = require('../../lib/commands');
 const { Sudo } = require('../../database/sudo');
 const { requireOwner, ownerReply } = require('../../lib/require-owner');
@@ -56,7 +57,7 @@ registerCommand(
         { mentions: [targetJid] }
       );
     } catch (err) {
-      console.error("Erreur lors de l'exécution de la commande setsudo :", err);
+      logger.error({ err }, "Erreur lors de l'exécution de la commande setsudo");
       return repondre("Une erreur est survenue lors de l'ajout de l'utilisateur sudo.");
     }
   }
@@ -95,7 +96,7 @@ registerCommand(
         { quoted: ms }
       );
     } catch (err) {
-      console.error("Erreur lors de l'exécution de la commande sudolist :", err);
+      logger.error({ err }, "Erreur lors de l'exécution de la commande sudolist");
       return repondre("Une erreur est survenue lors de l'affichage de la liste des utilisateurs sudo.");
     }
   }
@@ -139,7 +140,7 @@ registerCommand(
         { mentions: [targetJid] }
       );
     } catch (err) {
-      console.error("Erreur lors de l'exécution de la commande delsudo :", err);
+      logger.error({ err }, "Erreur lors de l'exécution de la commande delsudo");
       return repondre("Une erreur est survenue lors de la suppression de l'utilisateur de la liste sudo.");
     }
   }

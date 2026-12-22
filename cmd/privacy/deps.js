@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('privacy/deps');
 const { registerCommand } = require('../../lib/commands');
 const { WA_CONF } = require('../../database/wa_conf');
 
@@ -107,7 +108,7 @@ async function handlePrivacyCommand({
     await updateFunction(selectedKey);
     return repondre("✅ Confidentialité *" + label + "* mise à jour en *" + selectedKey + "*");
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     return repondre("Erreur lors de la mise à jour de *" + label + "*");
   }
 }

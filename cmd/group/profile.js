@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/profile');
 const { registerCommand } = require('../../lib/commands');
 
 registerCommand({
@@ -19,7 +20,7 @@ registerCommand({
       quoted: ctx.ms
     });
   } catch (err) {
-    console.error("Erreur lors de l'obtention de la photo de profil :", err);
+    logger.error({ err }, "Erreur lors de l'obtention de la photo de profil");
     await sock.sendMessage(chatJid, "Désolé, je n'ai pas pu obtenir la photo de profil du groupe.", {
       quoted: ctx.ms
     });
@@ -75,7 +76,7 @@ registerCommand({
       });
     }
   } catch (err) {
-    console.error("Erreur lors du changement de PP :", err);
+    logger.error({ err }, "Erreur lors du changement de PP");
     sock.sendMessage(chatJid, {
       text: "❌ Une erreur est survenue lors de la modification de la photo du groupe."
     }, {
@@ -119,7 +120,7 @@ registerCommand({
       quoted: ms
     });
   } catch (err) {
-    console.error("Erreur lors de la suppression de la PP :", err);
+    logger.error({ err }, "Erreur lors de la suppression de la PP");
     sock.sendMessage(chatJid, {
       text: "❌ Une erreur est survenue lors de la suppression de la photo du groupe."
     }, {

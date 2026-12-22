@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('games/wcg/game');
 const { registerCommand } = require('../register');
 const {
   isValidFrenchWord,
@@ -86,7 +87,9 @@ registerCommand({
         });
         return;
       }
-    } catch {}
+    } catch {
+      // délai d'inscription écoulé
+    }
   }
   if (false3) {
     return;
@@ -202,7 +205,7 @@ registerCommand({
             }
           }
         } catch (tmp13) {
-          console.error(tmp13);
+          logger.error({ err: tmp13 }, 'Traitement en échec');
           await sock.sendMessage(chatJid, {
             text: "⏰ Temps écoulé : @" + tmp12.id.split("@")[0] + "\nÉliminé !",
             mentions: [tmp12.id]

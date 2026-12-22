@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('group/tagging');
 const { Sticker, StickerTypes } = require('wa-sticker-formatter');
 const { registerCommand } = require('../../lib/commands');
 
@@ -42,7 +43,7 @@ registerCommand({
       repondre("Seuls les administrateurs peuvent utiliser cette commande");
     }
   } catch (err) {
-    console.error("Erreur lors de l'envoi du message avec tagall :", err);
+    logger.error({ err }, "Erreur lors de l'envoi du message avec tagall");
   }
 });
 registerCommand({
@@ -90,7 +91,7 @@ registerCommand({
       repondre("Seuls les administrateurs peuvent utiliser cette commande");
     }
   } catch (err) {
-    console.error("Erreur lors de l'envoi du message avec tagadmins :", err);
+    logger.error({ err }, "Erreur lors de l'envoi du message avec tagadmins");
   }
 });
 registerCommand({

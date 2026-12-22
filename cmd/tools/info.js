@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('tools/info');
 const { registerCommand } = require('./register');
 const { axios, config, contextInfo } = require('./deps');
 
@@ -40,7 +41,7 @@ registerCommand({
     } = await axios.get((config.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '') + "/repos/manuelebeh/manewbot");
     item = "\n╭───⟪ 📦 Manewbot ⟫───╮\n│ ⇨ ⭐ Stars       : " + tmp.stargazers_count + "\n│ ⇨ 🍴 Forks       : " + tmp.forks_count + "\n│ ⇨ 🔄 Dernière MAJ : " + new Date(tmp.pushed_at).toLocaleDateString("fr-FR") + "\n│ ⇨ 🔗 Repo        : " + tmp.html_url + "\n╰───────────────────╯\n> ©2025 Manewbot by *Manewbie*";
   } catch (err) {
-    console.error("Erreur récupération API :", err);
+    logger.error({ err }, "Erreur récupération API");
     item = "\n╭───⟪ 📦 Manewbot ⟫───╮\n│ 🔗 Repo : " + url + "\n╰───────────────────╯\n> ©2025 Manewbot by *Manewbie*";
   }
   try {
@@ -54,7 +55,7 @@ registerCommand({
       quoted: ms
     });
   } catch (tmp2) {
-    console.error("Erreur envoi avec image :", tmp2);
+    logger.error({ err: tmp2 }, "Erreur envoi avec image");
     await sock.sendMessage(chatJid, {
       text: item,
       contextInfo: contextInfo

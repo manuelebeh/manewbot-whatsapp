@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../../lib/logger').child('games/wcg/helpers');
 const { wiktionaryFrWordUrl } = require('../../../lib/api-bases');
 
 function normalizeWord(word) {
@@ -25,7 +26,7 @@ async function isValidFrenchWord(word) {
     }
     return true;
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, 'Traitement en échec');
     return false;
   }
 }

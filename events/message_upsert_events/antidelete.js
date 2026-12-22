@@ -1,3 +1,4 @@
+const logger = require('../../lib/logger').child('antidelete');
 const { WA_CONF } = require('../../database/wa_conf');
 const { getGroupMetadata } = require('../../lib/groupe_cache');
 async function antidelete(sock, msg, senderJid, contentType, getMessage, chatJid, botJid) {
@@ -93,7 +94,7 @@ async function antidelete(sock, msg, senderJid, contentType, getMessage, chatJid
       }
     }
   } catch (err) {
-    console.error("❌ Une erreur est survenue dans antidelete :", err);
+    logger.error({ err }, "Une erreur est survenue dans antidelete");
   }
 }
 module.exports = { antidelete };

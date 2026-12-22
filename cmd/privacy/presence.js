@@ -1,5 +1,6 @@
 'use strict';
 
+const logger = require('../../lib/logger').child('privacy/presence');
 const {
   registerCommand,
   WA_CONF,
@@ -51,7 +52,7 @@ registerCommand({
     }
     return repondre("Utilisation :\npresence 1: Configurer la présence sur 'enligne'\npresence 2: Configurer la présence sur 'enregistre'\npresence 3: Configurer la présence sur 'ecrit'\npresence off: Désactiver la présence");
   } catch (err) {
-    console.error("Erreur lors de la configuration de presence :", err);
+    logger.error({ err }, "Erreur lors de la configuration de presence");
     repondre("Une erreur s'est produite lors de l'exécution de la commande.");
   }
 });
